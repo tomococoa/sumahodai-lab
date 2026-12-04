@@ -38,7 +38,6 @@
 <div class="opts" id="q-pref">
 <label><input type="checkbox" id="p-line"> LINEをよく使う</label>
 <label><input type="checkbox" id="p-abroad"> 海外へ行くことがある</label>
-<label><input type="checkbox" id="p-docomo"> ドコモ回線がいい</label>
 <label><input type="checkbox" id="p-nobind"> 解約金がかかるのは避けたい</label>
 </div>
 
@@ -120,10 +119,9 @@ function run(){
   const g=+document.querySelector('input[name=data]:checked').value;
   const call=document.querySelector('input[name=call]:checked').value;
   const line=document.getElementById("p-line").checked, abroad=document.getElementById("p-abroad").checked;
-  const docomo=document.getElementById("p-docomo").checked, nobind=document.getElementById("p-nobind").checked;
+  const nobind=document.getElementById("p-nobind").checked;
   const cur=Math.max(0,+document.getElementById("cur").value||0);
   let list=plans(g,call);
-  if(docomo) list=list.filter(p=>p.docomo);
   if(nobind) list=list.filter(p=>!p.bind);
   list.forEach(p=>{p.score=p.price;
     if(line&&p.line)p.score-=300; if(abroad&&p.abroad)p.score-=500;});
