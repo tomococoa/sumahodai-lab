@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スマホプラン診断｜使い方に合う格安プランと年間の節約額がわかる - スマホ代ラボ</title>
+<meta name="description" content="データ量・通話の頻度・LINEや海外の利用など、今の使い方を選ぶだけで、合うプランと月額・年間の節約額を表示します。登録不要・無料。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html" class="logo">スマホ代ラボ</a></header>
+<main>
+<p class="pr">【PR】このページには広告（アフィリエイトリンク）が含まれます。診断結果の順位は広告の有無に関係なく、料金と条件だけで決めています。</p>
+
+<h1>スマホプラン診断｜使い方に合うプランがわかる</h1>
+<p class="lead">今の使い方を選ぶだけで、合うプランと月額、今より年間いくら安くなるかを表示します。入力した内容はどこにも送信されません。</p>
+
+<section class="card">
+<h2 class="q">1. データはどれくらい使う？</h2>
+<div class="opts" id="q-data">
+<label><input type="radio" name="data" value="3"> ほぼWi-Fi・メールやLINE中心<span>月3GBまで</span></label>
+<label><input type="radio" name="data" value="10" checked> SNSやネット検索が中心<span>月10GBまで</span></label>
+<label><input type="radio" name="data" value="20"> 外でも動画を少し見る<span>月20GBまで</span></label>
+<label><input type="radio" name="data" value="30"> 外で動画をよく見る<span>月30GBまで</span></label>
+<label><input type="radio" name="data" value="60"> 動画やテザリングをたくさん使う<span>月60GBまで</span></label>
+<label><input type="radio" name="data" value="100"> とにかくたくさん使う<span>月60GB超</span></label>
+</div>
+<p class="sub">正確な使用量は、スマホの設定画面や今の携帯会社のアプリで確認できます（「モバイル通信」「データ使用量」などの項目）。</p>
+
+<h2 class="q">2. 電話はどれくらいかける？</h2>
+<div class="opts" id="q-call">
+<label><input type="radio" name="call" value="none" checked> ほとんどかけない<span>LINE通話が中心</span></label>
+<label><input type="radio" name="call" value="short"> 短い電話をときどき<span>5分以内が多い</span></label>
+<label><input type="radio" name="call" value="long"> 長電話や仕事の電話が多い<span>かけ放題がほしい</span></label>
+</div>
+
+<h2 class="q">3. 当てはまるものは？（いくつでも）</h2>
+<div class="opts" id="q-pref">
+<label><input type="checkbox" id="p-line"> LINEをよく使う</label>
+<label><input type="checkbox" id="p-abroad"> 海外へ行くことがある</label>
+<label><input type="checkbox" id="p-docomo"> ドコモ回線がいい</label>
+<label><input type="checkbox" id="p-nobind"> 解約金がかかるのは避けたい</label>
+</div>
+
+<h2 class="q">4. 今のスマホ代（月額・円）</h2>
+<input type="number" id="cur" value="7000" min="0" inputmode="numeric" aria-label="今の月額料金">
+<p class="sub">端末代を除いた、通信料と通話料の合計を入れてください。</p>
+</section>
+
+<section id="result" aria-live="polite"></section>
+
+<section class="note">
+<h2>診断の前提</h2>
+<ul>
+<li>料金は2026年12月5日時点で各公式サイトを確認した、税込・通常料金（キャンペーン割引なし）です。</li>
+<li>通話の「ときどき」は5分かけ放題（またはプランに含まれる5分無料通話）、「長電話」はかけ放題オプションの料金を足しています。楽天モバイルはRakuten Linkアプリでの通話を前提にしています。</li>
+<li>ユニバーサルサービス料、端末代、初期費用は含みません。申し込む前に必ず公式サイトで最新の料金と条件を確認してください。</li>
+</ul>
+<p>各社の料金の詳細は<a href="../sim.html">格安SIMの料金比較</a>、乗り換えの初期費用まで含めた損得は<a href="norikae.html">乗り換え損益シミュレーター</a>で確認できます。</p>
+</section>
+</main>
+<footer><a href="../privacy.html">プライバシーポリシー・運営者情報</a></footer>
+
+<style>
+.q{font-size:1.05rem;margin:18px 0 8px}.q:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opts label{flex-direction:row;align-items:center;gap:8px;background:#f6f8f7;border:1px solid #dde5e1;border-radius:8px;padding:10px;cursor:pointer;flex-wrap:wrap}
+.opts label span{width:100%;font-size:.8rem;color:#666;padding-left:26px}
+.opts input{width:18px;height:18px}
+.rank{background:#fff;border-radius:10px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:6px solid #ccc}
+.rank.top{border-left-color:#1a7f5a}
+.rank h3{margin:0 0 4px}.rank .price{font-size:1.4rem;font-weight:700;color:#1a7f5a}
+.rank .save{font-weight:700}.rank .save.plus{color:#1a7f5a}.rank .save.minus{color:#c0392b}
+.rank ul{margin:8px 0 0;padding-left:20px;font-size:.92rem}
+.badge{display:inline-block;background:#1a7f5a;color:#fff;font-size:.75rem;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+</style>
+<script>
+const LIBMO_LINK='<a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" rel="nofollow sponsored">LIBMO公式サイトで詳細を見る</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" alt="">';
+const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
+function pick(t,g){return t.find(x=>x[0]>=g)}
+
+// 各社の構成（2026年12月5日時点・税込・通常料金）
+function plans(g,call){
+  const out=[];
+  // LIBMO 超なっとくプラン（音声）。5分かけ放題550円、かけ放題マックス1,430円
+  {const h=pick([[5,990],[10,1540],[20,1980],[40,2970],[60,3960]],g);
+   if(h){const add=call==="short"?550:call==="long"?1430:0;
+   out.push({id:"libmo",name:"LIBMO 超なっとくプラン（"+h[0]+"GB）",price:h[1]+add,
+    detail:"データ"+h[0]+"GB "+yen(h[1])+(add?(call==="short"?"＋5分かけ放題 550円":"＋かけ放題マックス 1,430円"):""),
+    pts:["ドコモ回線","余ったデータは翌月に繰り越せる","新規申込は最大6ヶ月の割引キャンペーンあり"],
+    warn:"利用開始から1年以内の解約は月額1ヶ月分の契約解除料",bind:true,docomo:true,link:LIBMO_LINK});}}
+  // LINEMO ベストプラン（3GB 990円・10GB 2,090円）／ベストプランV（30GB 2,970円・5分通話込み）
+  if(g<=10&&call!=="long"){const h=pick([[3,990],[10,2090]],g);const add=call==="short"?550:0;
+   out.push({id:"linemo",name:"LINEMO ベストプラン（"+h[0]+"GBまで）",price:h[1]+add,
+    detail:"データ"+h[0]+"GBまで "+yen(h[1])+(add?"＋通話準定額（5分）550円":""),
+    pts:["ソフトバンク回線","LINEのトーク・通話はデータ消費ゼロ（一部対象外あり）","契約解除料0円"],line:true});}
+  if(g<=10&&call==="long"){const h=pick([[3,990],[10,2090]],g);
+   out.push({id:"linemo",name:"LINEMO ベストプラン（"+h[0]+"GBまで）",price:h[1]+1650,
+    detail:"データ"+h[0]+"GBまで "+yen(h[1])+"＋通話定額（かけ放題）1,650円",
+    pts:["ソフトバンク回線","LINEのトーク・通話はデータ消費ゼロ（一部対象外あり）","契約解除料0円"],line:true});}
+  if(g>10&&g<=30&&call!=="long"){
+   out.push({id:"linemo",name:"LINEMO ベストプランV（30GBまで）",price:2970,
+    detail:"データ30GB・5分以内の国内通話無料 2,970円",
+    pts:["ソフトバンク回線","LINEのトーク・通話はデータ消費ゼロ（一部対象外あり）","契約解除料0円"],line:true});}
+  // ahamo 40GB 3,135円／60GB 4,125円／120GB 5,115円。5分通話込み、かけ放題+1,100円
+  {const h=pick([[40,3135],[60,4125],[120,5115]],g);const add=call==="long"?1100:0;
+   out.push({id:"ahamo",name:"ahamo（"+h[0]+"GBまで）",price:h[1]+add,
+    detail:"データ"+h[0]+"GBまで・5分以内の国内通話無料 "+yen(h[1])+(add?"＋かけ放題 1,100円":""),
+    pts:["ドコモ回線","海外91の国・地域で月40GBまで追加料金なし","事務手数料0円"],docomo:true,abroad:true});}
+  // 楽天モバイル 3GB 1,078円／20GB 2,178円／無制限 3,278円。Rakuten Linkで通話無料
+  {const h=pick([[3,1078],[20,2178],[9999,3278]],g);
+   out.push({id:"rakuten",name:"楽天モバイル（"+(h[0]>=9999?"無制限":h[0]+"GBまで")+"）",price:h[1],
+    detail:"データ"+(h[0]>=9999?"無制限":h[0]+"GBまで")+" "+yen(h[1])+(call!=="none"?"（通話はRakuten Linkで無料）":""),
+    pts:["楽天回線","Rakuten Linkアプリなら国内通話かけ放題（一部対象外の番号あり）","家族割引で各110円引き"]});}
+  return out;
+}
+
+function run(){
+  const g=+document.querySelector('input[name=data]:checked').value;
+  const call=document.querySelector('input[name=call]:checked').value;
+  const line=document.getElementById("p-line").checked, abroad=document.getElementById("p-abroad").checked;
+  const docomo=document.getElementById("p-docomo").checked, nobind=document.getElementById("p-nobind").checked;
+  const cur=Math.max(0,+document.getElementById("cur").value||0);
+  let list=plans(g,call);
+  if(docomo) list=list.filter(p=>p.docomo);
+  if(nobind) list=list.filter(p=>!p.bind);
+  list.forEach(p=>{p.score=p.price;
+    if(line&&p.line)p.score-=300; if(abroad&&p.abroad)p.score-=500;});
+  list.sort((a,b)=>a.score-b.score);
+  const box=document.getElementById("result");
+  if(!list.length){box.innerHTML='<div class="card">条件に合うプランが見つかりませんでした。「3. 当てはまるもの」のチェックを減らしてみてください。</div>';return;}
+  box.innerHTML='<h2>診断結果</h2>'+list.map((p,i)=>{
+    const diff=(cur-p.price)*12;
+    const tags=[];if(line&&p.line)tags.push("LINEをよく使う人向け");if(abroad&&p.abroad)tags.push("海外でも使いやすい");
+    return `<div class="rank ${i===0?'top':''}">
+<h3>${i+1}位　${p.name}${i===0?'<span class="badge">おすすめ</span>':''}</h3>
+<div class="price">月額 ${yen(p.price)}</div>
+<div class="sub">${p.detail}</div>
+${cur?`<div class="save ${diff>=0?'plus':'minus'}">今より年間 ${diff>=0?yen(diff)+' 安くなる':yen(-diff)+' 高くなる'}</div>`:''}
+<ul>${tags.map(t=>'<li><strong>'+t+'</strong></li>').join('')}${p.pts.map(t=>'<li>'+t+'</li>').join('')}${p.warn?'<li>注意：'+p.warn+'</li>':''}</ul>
+${p.link?'<p class="cta">'+p.link+'</p>':''}
+</div>`}).join('')+'<p class="sub">※順位は月額の安さを基本に、「LINEをよく使う」「海外へ行く」にチェックした場合はそれに合うプランを優先しています。</p>';
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',run));
+document.querySelectorAll('input').forEach(e=>e.addEventListener('change',run));
+run();
+</script>
+</body>
+</html>
