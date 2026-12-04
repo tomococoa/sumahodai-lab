@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhoneを買うと月いくら？端末代込みの2年総額シミュレーター - スマホ代ラボ</title>
+<meta name="description" content="iPhone 17e・iPhone 17を、Apple Storeで買って格安SIMで使う場合と、楽天モバイル・ahamoの返却プログラムで買う場合の2年間の総額を比較します。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html" class="logo">スマホ代ラボ</a></header>
+<main>
+<p class="pr">【PR】このページには広告（アフィリエイトリンク）が含まれます。計算結果の順位は広告の有無に関係なく、金額だけで決めています。</p>
+
+<h1>iPhoneを買うと月いくら？端末代込みの2年総額シミュレーター</h1>
+<p class="lead">スマホ代は「プランの月額」だけでなく「端末代」も合わせると、本当の負担がわかります。機種と使い方を選ぶと、買い方ごとの2年間（24ヶ月）の総額と、1ヶ月あたりの金額を計算します。</p>
+<p class="asof">価格は2026年12月5日時点で各公式サイトを確認したものです（税込）。端末価格やキャンペーンはよく変わるため、申し込む前に必ず公式サイトで確認してください。</p>
+
+<section class="card">
+<div class="grid">
+<label>買いたい機種
+<select id="model">
+<option value="i17e">iPhone 17e（256GB）</option>
+<option value="i17">iPhone 17（256GB）</option>
+</select></label>
+<label>毎月使うデータ量
+<select id="gb">
+<option value="3">3GBまで</option><option value="10" selected>10GBまで</option><option value="20">20GBまで</option>
+<option value="30">30GBまで</option><option value="60">60GBまで</option><option value="100">60GB超</option>
+</select></label>
+<label>電話の使い方
+<select id="call">
+<option value="none">ほとんどかけない</option><option value="short">5分以内をときどき</option><option value="long">長電話が多い（かけ放題）</option>
+</select></label>
+<label>今の電話番号のまま乗り換える？
+<select id="mnp">
+<option value="yes">はい（他社から乗り換え）</option><option value="no">いいえ（新しい番号）</option>
+</select></label>
+</div>
+</section>
+
+<section id="result" aria-live="polite"></section>
+
+<section class="note">
+<h2>買い方の違い</h2>
+<ul>
+<li><strong>Apple Storeで一括購入（SIMフリー）：</strong>端末はずっと自分のもの。好きな格安SIMと組み合わせられ、2年後も使い続ければ月の負担はプラン料金だけになります。Appleでは金利0%の分割払いも選べます。</li>
+<li><strong>楽天モバイル「買い替え超トクプログラム」：</strong>48回払いで購入し、25ヶ月目に機種変更して端末を返却すると残りの支払いが不要になります。楽天カードでの支払いが条件で、返却時に事務手数料3,300円がかかり、端末の状態によっては修理費用がかかります。</li>
+<li><strong>ahamo「いつでもカエドキプログラム」：</strong>23ヶ月目に端末を返却した場合の負担額で計算しています。返却するので端末は手元に残りません。</li>
+</ul>
+<h2>計算の前提</h2>
+<ul>
+<li>プラン料金は通常料金（キャンペーン割引なし）で、通話は「ときどき」が5分かけ放題相当、「長電話」がかけ放題オプション相当を足しています。楽天モバイルはRakuten Linkでの通話を前提にしています。</li>
+<li>ユニバーサルサービス料、契約事務手数料、下取り、ポイント還元は含みません。</li>
+<li>ahamoの返却時の負担額は、公式サイトに掲載されている「乗り換えキャンペーン利用＋23ヶ月目に返却した場合」の金額です。新しい番号で契約する場合は公式サイトで確認してください。</li>
+</ul>
+<p>プランだけを選びたい人は<a href="shindan.html">スマホプラン診断</a>、各社の料金は<a href="../sim.html">格安SIMの料金比較</a>で確認できます。</p>
+<h2>価格の確認元（公式サイト）</h2>
+<ul class="src">
+<li>Apple Store iPhone購入ページ（apple.com/jp/shop/buy-iphone）</li>
+<li>楽天モバイル iPhone一覧（network.mobile.rakuten.co.jp/product/iphone/）</li>
+<li>ahamo iPhone製品一覧（ahamo.com/products/iphone/）</li>
+<li>各社の料金プランページ（<a href="../sim.html">格安SIMの料金比較</a>を参照）</li>
+</ul>
+</section>
+</main>
+<footer><a href="../privacy.html">プライバシーポリシー・運営者情報</a></footer>
+
+<style>
+.rank{background:#fff;border-radius:10px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:6px solid #ccc}
+.rank.top{border-left-color:#1a7f5a}.rank h3{margin:0 0 4px;font-size:1rem}
+.rank .price{font-size:1.3rem;font-weight:700;color:#1a7f5a}.rank ul{margin:6px 0 0;padding-left:20px;font-size:.9rem}
+.badge{display:inline-block;background:#1a7f5a;color:#fff;font-size:.75rem;padding:2px 8px;border-radius:10px;margin-left:6px}
+.keep{color:#1a7f5a;font-weight:700}.ret{color:#b35c00;font-weight:700}
+</style>
+<script>
+const MODELS={
+ i17e:{name:"iPhone 17e（256GB）",apple:124800,rakutenMnp:24,rakutenNew:2779*24,ahamoMnp:22033},
+ i17:{name:"iPhone 17（256GB）",apple:159800,rakutenMnp:999*24,rakutenNew:3683*24,ahamoMnp:22033}
+};
+const LIBMO_LINK='<p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" rel="nofollow sponsored">LIBMO公式サイトで詳細を見る</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" alt=""></p>';
+const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
+const pick=(t,g)=>t.find(x=>x[0]>=g);
+function planCost(id,g,call){
+ if(id==="libmo"){const h=pick([[5,990],[10,1540],[20,1980],[40,2970],[60,3960]],g);if(!h)return null;
+  return {m:h[1]+(call==="short"?550:call==="long"?1430:0),label:"LIBMO "+h[0]+"GB"};}
+ if(id==="linemo"){
+  if(g<=10){const h=pick([[3,990],[10,2090]],g);return {m:h[1]+(call==="short"?550:call==="long"?1650:0),label:"LINEMO ベストプラン "+h[0]+"GB"};}
+  if(g<=30&&call!=="long")return {m:2970,label:"LINEMO ベストプランV 30GB"};return null;}
+ if(id==="ahamo"){const h=pick([[40,3135],[60,4125],[120,5115]],g);return {m:h[1]+(call==="long"?1100:0),label:"ahamo "+h[0]+"GB"};}
+ if(id==="rakuten"){const h=pick([[3,1078],[20,2178],[9999,3278]],g);return {m:h[1],label:"楽天モバイル "+(h[0]>=9999?"無制限":h[0]+"GB")};}
+}
+function run(){
+ const M=MODELS[document.getElementById("model").value],g=+document.getElementById("gb").value,
+  call=document.getElementById("call").value,mnp=document.getElementById("mnp").value==="yes";
+ const rows=[];
+ ["libmo","linemo","ahamo","rakuten"].forEach(id=>{const p=planCost(id,g,call);if(!p)return;
+  rows.push({title:"Apple Storeで一括購入 ＋ "+p.label,device:M.apple,plan:p.m,keep:true,
+   notes:["端末代 "+yen(M.apple)+"（一括・Apple Store）","プラン "+yen(p.m)+"/月 × 24ヶ月"],link:id==="libmo"?LIBMO_LINK:""});});
+ {const p=planCost("rakuten",g,call);const d=mnp?M.rakutenMnp:M.rakutenNew;
+  rows.push({title:"楽天モバイルで購入（買い替え超トクプログラム）＋ "+p.label,device:d,plan:p.m,keep:false,
+   notes:["端末の支払い "+yen(d)+"（24回分。25ヶ月目に機種変更して返却した場合"+(mnp?"・乗り換えの場合":"")+"）","返却時に事務手数料3,300円が別途必要。楽天カード払いが条件","プラン "+yen(p.m)+"/月 × 24ヶ月"]});}
+ if(mnp){const p=planCost("ahamo",g,call);
+  rows.push({title:"ahamoで購入（いつでもカエドキプログラム）＋ "+p.label,device:M.ahamoMnp,plan:p.m,keep:false,
+   notes:["端末の負担額 "+yen(M.ahamoMnp)+"（乗り換えキャンペーン利用＋23ヶ月目に返却した場合）","プラン "+yen(p.m)+"/月 × 24ヶ月"]});}
+ rows.forEach(r=>r.total=r.device+r.plan*24);
+ const keep=rows.filter(r=>r.keep).sort((a,b)=>a.total-b.total),ret=rows.filter(r=>!r.keep).sort((a,b)=>a.total-b.total);
+ const card=(r,i)=>`<div class="rank ${i===0?'top':''}"><h3>${r.title}${i===0?'<span class="badge">この中で最安</span>':''}</h3>
+<div class="price">2年総額 ${yen(r.total)}</div><div>1ヶ月あたり 約${yen(r.total/24)}　<span class="${r.keep?'keep':'ret'}">${r.keep?'端末は手元に残る':'端末は返却する'}</span></div>
+<ul>${r.notes.map(n=>'<li>'+n+'</li>').join('')}</ul>${r.link||''}</div>`;
+ document.getElementById("result").innerHTML=`<h2>${M.name}の2年総額</h2>
+<h3>端末が手元に残る買い方</h3>${keep.map(card).join('')}
+<h3>2年後に端末を返却する買い方</h3>${ret.map(card).join('')||'<p class="sub">この条件で計算できる返却プログラムはありません。</p>'}
+<p class="sub">※返却する買い方は2年後に端末が手元に残らないため、端末が残る買い方と単純には比べられません。2年ごとに新しい機種に替えたい人向けです。</p>`;
+}
+document.querySelectorAll("select").forEach(e=>e.addEventListener("change",run));run();
+</script>
+</body>
+</html>
