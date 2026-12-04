@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スマホ乗り換え損益シミュレーター｜何ヶ月で元が取れる？ - スマホ代ラボ</title>
+<meta name="description" content="今の月額・乗り換え後の月額・手数料・端末残債を入れるだけで、乗り換えで得するか、何ヶ月で元が取れるかを計算します。登録不要・無料。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html" class="logo">スマホ代ラボ</a></header>
+<main>
+<h1>スマホ乗り換え損益シミュレーター</h1>
+<p class="lead">数字を入れると、乗り換えで<strong>いくら得するか</strong>と<strong>何ヶ月で元が取れるか</strong>がすぐに分かります。入力した内容はどこにも送信されません。</p>
+
+<section class="card">
+<div class="grid">
+<label>今の月額料金（円）<input type="number" id="cur" value="7500" min="0"></label>
+<label>乗り換え後の月額料金（円）<input type="number" id="nxt" value="2500" min="0"></label>
+<label>解約・転出にかかる費用（円）<input type="number" id="out" value="0" min="0"></label>
+<label>新しい契約の事務手数料（円）<input type="number" id="fee" value="3850" min="0"></label>
+<label>端末代の残り（一括で払う場合・円）<input type="number" id="dev" value="0" min="0"></label>
+<label>キャッシュバック・ポイント（円）<input type="number" id="cb" value="0" min="0"></label>
+<label>比べる期間（ヶ月）<input type="number" id="months" value="24" min="1" max="60"></label>
+</div>
+</section>
+
+<section class="card result" id="result" aria-live="polite"></section>
+<canvas id="chart" height="220" aria-label="累計差額のグラフ"></canvas>
+
+<section class="note">
+<h2>計算の考え方</h2>
+<p>初期費用 = 解約・転出費用 + 事務手数料 + 端末残債 − キャッシュバック。<br>
+毎月の差額 = 今の月額 − 乗り換え後の月額。<br>
+初期費用を毎月の差額で割った月数が「元が取れるまでの期間」です。</p>
+<p>※料金は税込みで入力してください。家族割や光回線のセット割が外れる場合は、その分を「乗り換え後の月額」に足してください。</p>
+</section>
+<!-- AFFILIATE_SLOT: ASPの審査が通り次第、ここに乗り換え先の比較リンクを掲載します -->
+</main>
+<footer><a href="../privacy.html">プライバシーポリシー・運営者情報</a></footer>
+<script>
+const ids=["cur","nxt","out","fee","dev","cb","months"];
+const yen=n=>(n<0?"−":"")+Math.abs(Math.round(n)).toLocaleString("ja-JP")+"円";
+function calc(){
+  const v={};ids.forEach(i=>v[i]=Math.max(0,Number(document.getElementById(i).value)||0));
+  const init=v.out+v.fee+v.dev-v.cb, diff=v.cur-v.nxt, m=Math.max(1,Math.min(60,v.months));
+  const total=diff*m-init;
+  let be;
+  if(diff<=0) be = init<=0 ? "最初から得です（ただし月額は今より高くなります）" : "月額が下がらないため、元は取れません";
+  else if(init<=0) be="初月から得です";
+  else be=Math.ceil(init/diff)+"ヶ月目で元が取れます";
+  document.getElementById("result").innerHTML=
+   `<p class="big ${total>=0?"plus":"minus"}">${m}ヶ月で ${total>=0?"":"損 "}${yen(Math.abs(total))}${total>=0?" お得":""}</p>
+    <p>${be}</p><p class="sub">初期費用 ${yen(init)} ／ 毎月の差額 ${yen(diff)}</p>`;
+  draw(init,diff,m);
+}
+function draw(init,diff,m){
+  const c=document.getElementById("chart"),x=c.getContext("2d");
+  c.width=c.clientWidth*devicePixelRatio;c.height=220*devicePixelRatio;x.scale(devicePixelRatio,devicePixelRatio);
+  const W=c.clientWidth,H=220,pts=[];for(let i=0;i<=m;i++)pts.push(diff*i-init);
+  const mx=Math.max(...pts,0),mn=Math.min(...pts,0),r=(mx-mn)||1,y=v=>10+(mx-v)/r*(H-30);
+  x.clearRect(0,0,W,H);x.strokeStyle="#bbb";x.beginPath();x.moveTo(0,y(0));x.lineTo(W,y(0));x.stroke();
+  x.strokeStyle="#1a7f5a";x.lineWidth=2.5;x.beginPath();
+  pts.forEach((p,i)=>{const px=i/m*(W-10)+5;i?x.lineTo(px,y(p)):x.moveTo(px,y(p));});x.stroke();
+  x.fillStyle="#555";x.font="12px sans-serif";x.fillText("累計の損得（0円の線より上なら得）",6,H-4);
+}
+ids.forEach(i=>document.getElementById(i).addEventListener("input",calc));
+addEventListener("resize",calc);calc();
+</script>
+</body>
+</html>
