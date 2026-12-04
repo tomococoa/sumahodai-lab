@@ -3,146 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>スマホプラン診断｜使い方に合う格安プランと年間の節約額がわかる - スマホ代ラボ</title>
-<meta name="description" content="データ量・通話の頻度・LINEや海外の利用など、今の使い方を選ぶだけで、合うプランと月額・年間の節約額を表示します。登録不要・無料。">
+<title>30秒スマホ料金診断｜大手・格安SIM14プランからあなたに一番安いプランがわかる - スマホ代ラボ</title>
+<meta name="description" content="タップするだけの7問で、ドコモ・au・ソフトバンク・ワイモバイル・UQ・ahamo・LINEMO・楽天・LIBMOの中から、光セット割・家族割・カード割まで含めた本当の月額で一番安いプランがわかります。">
 <link rel="stylesheet" href="../style.css">
+<style>
+.wiz{background:#fff;border-radius:20px;padding:22px 18px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);margin-top:8px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.stepno{font-size:.8rem;color:var(--sub);font-weight:700}
+.qq{font-size:1.3rem;font-weight:800;margin:4px 0 4px;line-height:1.45}
+.hint{color:var(--sub);font-size:.85rem;margin:0 0 14px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:1.02rem;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.choice:hover,.choice:focus{border-color:var(--g);background:var(--g2);outline:none}
+.choice .ic{font-size:1.6rem;width:36px;text-align:center;flex-shrink:0}
+.choice small{display:block;font-weight:500;color:var(--sub);font-size:.82rem}
+.nav{display:flex;justify-content:space-between;margin-top:16px}
+.back{background:none;border:none;color:var(--sub);font-size:.95rem;cursor:pointer;padding:8px 0;font-family:inherit}
+.res-head{text-align:center;margin:8px 0 6px}
+.res-head .big{font-size:1.5rem}
+.top{background:#fff;border-radius:20px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);overflow:hidden}
+.top .hd{display:flex;align-items:center;gap:10px;padding:14px 18px 0}
+.rk{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:#9aa5a1;flex-shrink:0}
+.top.first .rk{background:var(--g)}
+.brand{font-weight:800;font-size:1.05rem;line-height:1.3}.brand small{display:block;font-weight:600;color:var(--sub);font-size:.82rem}
+.price{padding:6px 18px 0;font-size:2.2rem;font-weight:800;color:var(--ink);line-height:1.2}.price span{font-size:1rem;font-weight:700;color:var(--sub)}
+.save{margin:6px 18px 0;display:inline-block;background:var(--g2);color:var(--g);font-weight:800;border-radius:999px;padding:4px 12px;font-size:.95rem}
+.save.neg{background:#fdecea;color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px 0}
+.chip{font-size:.78rem;background:#f1f4f3;border-radius:999px;padding:3px 10px;color:#3d4643}
+.chip.c{background:#fff4e5;color:#8a5300}
+details.more{padding:8px 18px 16px}
+details.more summary{cursor:pointer;color:var(--g);font-weight:700;font-size:.92rem;padding:6px 0}
+.brk{width:100%;font-size:.9rem;border-collapse:collapse;margin-top:6px}.brk td{padding:4px 0;border-bottom:1px dashed var(--line)}.brk td:last-child{text-align:right;white-space:nowrap}
+.brk tr.t td{font-weight:800;border-bottom:none}
+.others .row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
+.others .row b{white-space:nowrap}
+.again{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+</style>
 </head>
 <body>
 <header><a href="../index.html" class="logo">スマホ代ラボ</a></header>
 <main>
-<p class="pr">【PR】このページには広告（アフィリエイトリンク）が含まれます。診断結果の順位は広告の有無に関係なく、料金と条件だけで決めています。</p>
+<p class="pr">【PR】このページには広告が含まれます。順位は広告の有無に関係なく、計算した月額だけで決めています。</p>
+<div id="app"></div>
 
-<h1>スマホプラン診断｜使い方に合うプランがわかる</h1>
-<p class="lead">今の使い方を選ぶだけで、合うプランと月額、今より年間いくら安くなるかを表示します。入力した内容はどこにも送信されません。</p>
-
-<section class="card">
-<h2 class="q">1. データはどれくらい使う？</h2>
-<div class="opts" id="q-data">
-<label><input type="radio" name="data" value="3"> ほぼWi-Fi・メールやLINE中心<span>月3GBまで</span></label>
-<label><input type="radio" name="data" value="10" checked> SNSやネット検索が中心<span>月10GBまで</span></label>
-<label><input type="radio" name="data" value="20"> 外でも動画を少し見る<span>月20GBまで</span></label>
-<label><input type="radio" name="data" value="30"> 外で動画をよく見る<span>月30GBまで</span></label>
-<label><input type="radio" name="data" value="60"> 動画やテザリングをたくさん使う<span>月60GBまで</span></label>
-<label><input type="radio" name="data" value="100"> とにかくたくさん使う<span>月60GB超</span></label>
-</div>
-<p class="sub">正確な使用量は、スマホの設定画面や今の携帯会社のアプリで確認できます（「モバイル通信」「データ使用量」などの項目）。</p>
-
-<h2 class="q">2. 電話はどれくらいかける？</h2>
-<div class="opts" id="q-call">
-<label><input type="radio" name="call" value="none" checked> ほとんどかけない<span>LINE通話が中心</span></label>
-<label><input type="radio" name="call" value="short"> 短い電話をときどき<span>5分以内が多い</span></label>
-<label><input type="radio" name="call" value="long"> 長電話や仕事の電話が多い<span>かけ放題がほしい</span></label>
-</div>
-
-<h2 class="q">3. 当てはまるものは？（いくつでも）</h2>
-<div class="opts" id="q-pref">
-<label><input type="checkbox" id="p-line"> LINEをよく使う</label>
-<label><input type="checkbox" id="p-abroad"> 海外へ行くことがある</label>
-<label><input type="checkbox" id="p-nobind"> 解約金がかかるのは避けたい</label>
-</div>
-
-<h2 class="q">4. 今のスマホ代（月額・円）</h2>
-<input type="number" id="cur" value="7000" min="0" inputmode="numeric" aria-label="今の月額料金">
-<p class="sub">端末代を除いた、通信料と通話料の合計を入れてください。</p>
-</section>
-
-<section id="result" aria-live="polite"></section>
-
-<section class="note">
-<h2>診断の前提</h2>
+<section class="note" id="notes">
+<h2>計算のルール</h2>
 <ul>
-<li>料金は2026年12月5日時点で各公式サイトを確認した、税込・通常料金（キャンペーン割引なし）です。</li>
-<li>通話の「ときどき」は5分かけ放題（またはプランに含まれる5分無料通話）、「長電話」はかけ放題オプションの料金を足しています。楽天モバイルはRakuten Linkアプリでの通話を前提にしています。</li>
-<li>ユニバーサルサービス料、端末代、初期費用は含みません。申し込む前に必ず公式サイトで最新の料金と条件を確認してください。</li>
+<li>料金は<span id="chk"></span>時点で各社の公式サイトを確認した税込の月額です。キャンペーンや期間限定の割引は含みません。</li>
+<li>光回線セット割・家族割・カード払い割は、診断で選んだ条件に当てはまる場合だけ引いています。光回線やカードの料金そのものは含みません。</li>
+<li>通話は「短い電話をときどき」が5〜10分かけ放題、「長電話が多い」が24時間かけ放題の料金です。楽天モバイルはRakuten Linkアプリでの通話です。公式サイトで料金を確認できなかったかけ放題の組み合わせは、結果に出していません。</li>
+<li>ユニバーサルサービス料、端末代、初期費用は含みません。申し込む前に必ず各社の公式サイトで確認してください。</li>
 </ul>
-<p><strong>スマホも買い替えたい人は <a href="tanmatsu.html">端末代込みの2年総額シミュレーター</a> へ。</strong></p>
-<p>各社の料金の詳細は<a href="../sim.html">格安SIMの料金比較</a>、乗り換えの初期費用まで含めた損得は<a href="norikae.html">乗り換え損益シミュレーター</a>で確認できます。</p>
+<p>スマホも一緒に買うなら<a href="tanmatsu.html">端末代込みの2年総額シミュレーター</a>、乗り換えの初期費用まで含めた損得は<a href="norikae.html">乗り換え損益シミュレーター</a>へ。</p>
 </section>
 </main>
 <footer><a href="../privacy.html">プライバシーポリシー・運営者情報</a></footer>
 
-<style>
-.q{font-size:1.05rem;margin:18px 0 8px}.q:first-child{margin-top:0}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.opts label{flex-direction:row;align-items:center;gap:8px;background:#f6f8f7;border:1px solid #dde5e1;border-radius:8px;padding:10px;cursor:pointer;flex-wrap:wrap}
-.opts label span{width:100%;font-size:.8rem;color:#666;padding-left:26px}
-.opts input{width:18px;height:18px}
-.rank{background:#fff;border-radius:10px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:6px solid #ccc}
-.rank.top{border-left-color:#1a7f5a}
-.rank h3{margin:0 0 4px}.rank .price{font-size:1.4rem;font-weight:700;color:#1a7f5a}
-.rank .save{font-weight:700}.rank .save.plus{color:#1a7f5a}.rank .save.minus{color:#c0392b}
-.rank ul{margin:8px 0 0;padding-left:20px;font-size:.92rem}
-.badge{display:inline-block;background:#1a7f5a;color:#fff;font-size:.75rem;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
-</style>
+<script src="../assets/plans.js"></script>
 <script>
-const LIBMO_LINK='<a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" rel="nofollow sponsored">LIBMO公式サイトで詳細を見る</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" alt="">';
+const D=window.PLAN_DATA; document.getElementById("chk").textContent=D.checked;
+const STEPS=[
+ {k:"gb",q:"スマホで、データはどれくらい使う？",h:"わからなければ「SNSやネット検索が中心」でOK。",c:[
+  ["3","📶","ほぼWi-Fi・LINEとメールだけ","月3GBくらい"],["10","💬","SNSやネット検索が中心","月10GBくらい"],
+  ["20","▶️","外でも動画を少し見る","月20GBくらい"],["30","🎬","外で動画をよく見る","月30GBくらい"],
+  ["60","🚀","動画・テザリングをたくさん","月60GBくらい"],["100","♾️","とにかく使い放題がいい","60GB以上"]]},
+ {k:"call",q:"電話（LINE通話以外）はどれくらいかける？",h:"",c:[
+  ["none","🤐","ほとんどかけない","LINE通話で十分"],["short","📞","短い電話をときどき","1回5分以内が多い"],
+  ["long","☎️","長電話や仕事の電話が多い","かけ放題がほしい"]]},
+ {k:"family",q:"家族も同じ携帯会社にできる？",h:"家族割は、同じ会社を使う家族の人数で割引額が変わります。",c:[
+  ["1","🙋","自分ひとり",""],["2","👫","家族2人で",""],["3","👨‍👩‍👧","家族3人以上で",""]]},
+ {k:"hikari",q:"家の光回線（ネット）は？",h:"スマホと光回線の会社をそろえると「セット割」で毎月安くなります。",c:[
+  ["none","🚫","家にネットはない・気にしない",""],["docomo","🔴","ドコモ光（またはhome 5G）",""],
+  ["au","🟠","auひかり・BIGLOBE光など","auスマートバリュー対象"],["sb","⚫","SoftBank 光・SoftBank Air",""],
+  ["any","🔁","光回線も一緒に乗り換えてOK","一番安くなる組み合わせを探す"]]},
+ {k:"card",q:"スマホ代をクレジットカードで払える？",h:"各社の指定カードで払うと割引があります（dカード、au PAY カード、PayPayカードなど）。",c:[
+  ["none","💴","カード払いはしない",""],["normal","💳","年会費無料のカードならOK",""],["gold","✨","ゴールドカードもOK","年会費あり"]]},
+ {k:"age60",q:"スマホを使う人は60歳以上？",h:"60歳以上向けのプランや割引があります。",c:[
+  ["0","🧑","60歳未満",""],["1","🧓","60歳以上",""]]},
+ {k:"cur",q:"今のスマホ代は月いくらくらい？",h:"端末代を除いた金額です。今よりいくら安くなるかを計算します。",c:[
+  ["3000","","3,000円くらい",""],["5000","","5,000円くらい",""],["8000","","8,000円くらい",""],
+  ["10000","","10,000円くらい",""],["13000","","13,000円以上",""],["0","❔","わからない",""]]}
+];
+let step=0; const A={};
+const app=document.getElementById("app");
 const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
-function pick(t,g){return t.find(x=>x[0]>=g)}
-
-// 各社の構成（2026年12月5日時点・税込・通常料金）
-function plans(g,call){
-  const out=[];
-  // LIBMO 超なっとくプラン（音声）。5分かけ放題550円、かけ放題マックス1,430円
-  {const h=pick([[5,990],[10,1540],[20,1980],[40,2970],[60,3960]],g);
-   if(h){const add=call==="short"?550:call==="long"?1430:0;
-   out.push({id:"libmo",name:"LIBMO 超なっとくプラン（"+h[0]+"GB）",price:h[1]+add,
-    detail:"データ"+h[0]+"GB "+yen(h[1])+(add?(call==="short"?"＋5分かけ放題 550円":"＋かけ放題マックス 1,430円"):""),
-    pts:["ドコモ回線","余ったデータは翌月に繰り越せる","新規申込は最大6ヶ月の割引キャンペーンあり"],
-    warn:"利用開始から1年以内の解約は月額1ヶ月分の契約解除料",bind:true,docomo:true,link:LIBMO_LINK});}}
-  // LINEMO ベストプラン（3GB 990円・10GB 2,090円）／ベストプランV（30GB 2,970円・5分通話込み）
-  if(g<=10&&call!=="long"){const h=pick([[3,990],[10,2090]],g);const add=call==="short"?550:0;
-   out.push({id:"linemo",name:"LINEMO ベストプラン（"+h[0]+"GBまで）",price:h[1]+add,
-    detail:"データ"+h[0]+"GBまで "+yen(h[1])+(add?"＋通話準定額（5分）550円":""),
-    pts:["ソフトバンク回線","LINEのトーク・通話はデータ消費ゼロ（一部対象外あり）","契約解除料0円"],line:true});}
-  if(g<=10&&call==="long"){const h=pick([[3,990],[10,2090]],g);
-   out.push({id:"linemo",name:"LINEMO ベストプラン（"+h[0]+"GBまで）",price:h[1]+1650,
-    detail:"データ"+h[0]+"GBまで "+yen(h[1])+"＋通話定額（かけ放題）1,650円",
-    pts:["ソフトバンク回線","LINEのトーク・通話はデータ消費ゼロ（一部対象外あり）","契約解除料0円"],line:true});}
-  if(g>10&&g<=30&&call!=="long"){
-   out.push({id:"linemo",name:"LINEMO ベストプランV（30GBまで）",price:2970,
-    detail:"データ30GB・5分以内の国内通話無料 2,970円",
-    pts:["ソフトバンク回線","LINEのトーク・通話はデータ消費ゼロ（一部対象外あり）","契約解除料0円"],line:true});}
-  // ahamo 40GB 3,135円／60GB 4,125円／120GB 5,115円。5分通話込み、かけ放題+1,100円
-  {const h=pick([[40,3135],[60,4125],[120,5115]],g);const add=call==="long"?1100:0;
-   out.push({id:"ahamo",name:"ahamo（"+h[0]+"GBまで）",price:h[1]+add,
-    detail:"データ"+h[0]+"GBまで・5分以内の国内通話無料 "+yen(h[1])+(add?"＋かけ放題 1,100円":""),
-    pts:["ドコモ回線","海外91の国・地域で月40GBまで追加料金なし","事務手数料0円"],docomo:true,abroad:true});}
-  // 楽天モバイル 3GB 1,078円／20GB 2,178円／無制限 3,278円。Rakuten Linkで通話無料
-  {const h=pick([[3,1078],[20,2178],[9999,3278]],g);
-   out.push({id:"rakuten",name:"楽天モバイル（"+(h[0]>=9999?"無制限":h[0]+"GBまで")+"）",price:h[1],
-    detail:"データ"+(h[0]>=9999?"無制限":h[0]+"GBまで")+" "+yen(h[1])+(call!=="none"?"（通話はRakuten Linkで無料）":""),
-    pts:["楽天回線","Rakuten Linkアプリなら国内通話かけ放題（一部対象外の番号あり）","家族割引で各110円引き"]});}
-  return out;
+function render(){
+ if(step>=STEPS.length) return result();
+ const s=STEPS[step];
+ app.innerHTML=`${step===0?`<h1>30秒スマホ料金診断</h1><p class="lead">タップするだけの7問で、大手から格安SIMまで${D.plans.length}プランの中から、割引まで入れた本当の月額で一番安いプランがわかります。</p>`:""}
+ <div class="wiz"><div class="bar"><i style="width:${(step/STEPS.length)*100}%"></i></div>
+ <div class="stepno">質問 ${step+1} / ${STEPS.length}</div><div class="qq">${s.q}</div>${s.h?`<p class="hint">${s.h}</p>`:'<p class="hint"></p>'}
+ <div class="choices">${s.c.map(c=>`<button class="choice" data-v="${c[0]}">${c[1]?`<span class="ic">${c[1]}</span>`:''}<span>${c[2]}${c[3]?`<small>${c[3]}</small>`:''}</span></button>`).join("")}</div>
+ <div class="nav">${step>0?'<button class="back" id="back">← 1つ戻る</button>':'<span></span>'}</div></div>`;
+ app.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{A[s.k]=b.dataset.v;step++;render();window.scrollTo({top:0,behavior:"smooth"});});
+ const bk=document.getElementById("back"); if(bk) bk.onclick=()=>{step--;render();};
 }
-
-function run(){
-  const g=+document.querySelector('input[name=data]:checked').value;
-  const call=document.querySelector('input[name=call]:checked').value;
-  const line=document.getElementById("p-line").checked, abroad=document.getElementById("p-abroad").checked;
-  const nobind=document.getElementById("p-nobind").checked;
-  const cur=Math.max(0,+document.getElementById("cur").value||0);
-  let list=plans(g,call);
-  if(nobind) list=list.filter(p=>!p.bind);
-  list.forEach(p=>{p.score=p.price;
-    if(line&&p.line)p.score-=300; if(abroad&&p.abroad)p.score-=500;});
-  list.sort((a,b)=>a.score-b.score);
-  const box=document.getElementById("result");
-  if(!list.length){box.innerHTML='<div class="card">条件に合うプランが見つかりませんでした。「3. 当てはまるもの」のチェックを減らしてみてください。</div>';return;}
-  box.innerHTML='<h2>診断結果</h2>'+list.map((p,i)=>{
-    const diff=(cur-p.price)*12;
-    const tags=[];if(line&&p.line)tags.push("LINEをよく使う人向け");if(abroad&&p.abroad)tags.push("海外でも使いやすい");
-    return `<div class="rank ${i===0?'top':''}">
-<h3>${i+1}位　${p.name}${i===0?'<span class="badge">おすすめ</span>':''}</h3>
-<div class="price">月額 ${yen(p.price)}</div>
-<div class="sub">${p.detail}</div>
-${cur?`<div class="save ${diff>=0?'plus':'minus'}">今より年間 ${diff>=0?yen(diff)+' 安くなる':yen(-diff)+' 高くなる'}</div>`:''}
-<ul>${tags.map(t=>'<li><strong>'+t+'</strong></li>').join('')}${p.pts.map(t=>'<li>'+t+'</li>').join('')}${p.warn?'<li>注意：'+p.warn+'</li>':''}</ul>
-${p.link?'<p class="cta">'+p.link+'</p>':''}
-</div>`}).join('')+'<p class="sub">※順位は月額の安さを基本に、「LINEをよく使う」「海外へ行く」にチェックした場合はそれに合うプランを優先しています。</p>';
+function result(){
+ const q={gb:+A.gb,call:A.call,family:+A.family,hikari:A.hikari,card:A.card,age60:A.age60==="1"};
+ const cur=+A.cur;
+ const rs=D.plans.map(p=>calcPlan(p,q)).filter(Boolean).sort((a,b)=>a.total-b.total);
+ const card=(r,i)=>{const save=cur?(cur-r.total)*12:null;
+  return `<div class="top ${i===0?'first':''}" style="border-top:5px solid ${r.p.color}">
+  <div class="hd"><div class="rk">${i+1}</div><div class="brand">${r.p.brand}　${r.p.plan}<small>${r.gbLabel}・${r.p.net}</small></div></div>
+  <div class="price">${yen(r.total)}<span> / 月</span></div>
+  ${save!=null?`<div class="save ${save<0?'neg':''}">${save>=0?'今より年間 '+yen(save)+' 安くなる':'今より年間 '+yen(-save)+' 高くなる'}</div>`:''}
+  <div class="chips">${r.conds.map(c=>`<span class="chip c">条件：${c}</span>`).join("")}${r.p.points.slice(0,2).map(x=>`<span class="chip">${x}</span>`).join("")}</div>
+  <details class="more"><summary>料金の内訳と詳しく見る</summary>
+   <table class="brk"><tr><td>基本料金（${r.gbLabel}）</td><td>${yen(r.base)}</td></tr>
+   ${r.parts.map(x=>`<tr><td>${x.label}</td><td>${x.amt<0?'−'+yen(-x.amt):'＋'+yen(x.amt)}</td></tr>`).join("")}
+   <tr class="t"><td>月額</td><td>${yen(r.total)}</td></tr></table>
+   <ul class="sub">${r.p.points.map(x=>`<li>${x}</li>`).join("")}</ul>
+   <p class="sub">確認元：${r.p.src}</p>
+   ${r.p.aff?`<p class="cta">${r.p.aff}</p>`:''}
+  </details></div>`;};
+ const top=rs.slice(0,3), rest=rs.slice(3);
+ const best=rs[0];
+ app.innerHTML=`<div class="res-head"><div class="stepno">診断結果</div>
+ <p class="big plus">${best?`${best.p.brand}が月 ${yen(best.total)} で一番安い`:'条件に合うプランがありません'}</p>
+ ${cur&&best?`<p class="sub">今の月${yen(cur)}と比べて、年間で約${yen(Math.max(0,(cur-best.total)*12))}の節約</p>`:''}
+ <span class="asof">料金データ：${D.checked}時点</span></div>
+ ${top.map(card).join("")}
+ ${rest.length?`<details class="more others"><summary>ほかの${rest.length}プランも見る</summary>${rest.map((r,i)=>`<div class="row"><span>${i+4}. ${r.p.brand} ${r.p.plan}<br><span class="sub">${r.gbLabel}${r.conds.length?'・'+r.conds.length+'つの割引条件あり':''}</span></span><b>${yen(r.total)}</b></div>`).join("")}</details>`:''}
+ <div class="again"><button class="btn" id="re">もう一度診断する</button><a class="btn ghost" href="tanmatsu.html">端末代も含めて計算</a></div>`;
+ document.getElementById("re").onclick=()=>{step=0;render();window.scrollTo({top:0});};
 }
-document.querySelectorAll('input').forEach(e=>e.addEventListener('input',run));
-document.querySelectorAll('input').forEach(e=>e.addEventListener('change',run));
-run();
+render();
 </script>
 </body>
 </html>

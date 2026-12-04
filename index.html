@@ -1,13 +1,67 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="google-site-verification" content="jM2sK4Wc87PWjLuUM6Poz5Cf-FtyIV4hzApYS5YGII4" />
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="jM2sK4Wc87PWjLuUM6Poz5Cf-FtyIV4hzApYS5YGII4" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>スマホ代ラボ｜スマホ代を自分で計算して見直す</title>
-<meta name="description" content="スマホの乗り換えや料金の見直しを、無料の計算ツールで自分で判断できるサイトです。">
-<link rel="stylesheet" href="style.css"></head>
-<body><header><a href="index.html" class="logo">スマホ代ラボ</a></header>
-<main><h1>スマホ代は「計算すれば」下げられる</h1>
-<p class="pr">【PR】当サイトは広告（アフィリエイトリンク）を含みます。</p>
-<p class="lead">お店や広告の言葉ではなく、自分の数字で判断するための無料ツールと解説をまとめています。</p>
-<h2>比較</h2><div class="list"><a href="sim.html">格安SIMの料金比較 → 使うギガ数で月額がわかる</a><a href="hikari.html">光回線の月額料金比較 → 縛りなし・セット割で選ぶ</a></div>
-<h2>ツール</h2><div class="list"><a href="tools/tanmatsu.html">iPhoneを買うと月いくら？ → 端末代込みの2年総額シミュレーター</a><a href="tools/shindan.html">スマホプラン診断 → 使い方に合うプランと年間の節約額がわかる</a><a href="tools/norikae.html">乗り換え損益シミュレーター → 何ヶ月で元が取れる？</a></div>
-</main><footer><a href="privacy.html">プライバシーポリシー・運営者情報</a></footer></body></html>
+<title>スマホ代ラボ｜30秒で、あなたに一番安いスマホプランがわかる</title>
+<meta name="description" content="ドコモ・au・ソフトバンク・ワイモバイル・UQ・ahamo・LINEMO・楽天・LIBMOを、光セット割・家族割まで含めた本当の月額で比較。タップするだけの無料診断と、端末代込みの総額シミュレーター。">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{background:linear-gradient(160deg,#0f8a5f,#0b6e4b);color:#fff;border-radius:24px;padding:28px 22px 24px;margin-top:6px;box-shadow:0 10px 30px rgba(15,138,95,.25)}
+.hero h1{color:#fff;font-size:1.65rem;margin:0 0 8px}
+.hero p{margin:0 0 18px;opacity:.92}
+.hero .btn{background:#fff;color:var(--g);font-size:1.1rem;padding:16px 24px;width:100%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:.8rem}
+.hero .meta span{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.tile{display:block;background:#fff;border-radius:18px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
+.tile .ic{font-size:1.8rem}.tile b{display:block;margin:6px 0 2px;font-size:1.02rem}.tile span{color:var(--sub);font-size:.85rem}
+.news{background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.news li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}.news li:last-child{border:none}
+.news ul{padding:0;margin:0}.news time{display:block;color:var(--g);font-weight:700;font-size:.8rem}
+.brands{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.brands span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem}
+</style>
+</head>
+<body>
+<header><a href="index.html" class="logo">スマホ代ラボ</a></header>
+<main>
+<p class="pr">【PR】当サイトは広告（アフィリエイトリンク）を含みます。比較の順位は広告の有無に関係なく、料金だけで決めています。</p>
+
+<section class="hero">
+<h1>あなたに一番安いスマホ、<br>30秒でわかります。</h1>
+<p>質問はタップするだけの7つ。光回線のセット割や家族割まで入れた「本当の月額」で比べます。</p>
+<a class="btn" href="tools/shindan.html">無料で診断をはじめる →</a>
+<div class="meta"><span>登録不要</span><span>入力内容は送信されません</span><span id="chk">料金データ：2026年12月5日時点</span></div>
+</section>
+
+<h2>比べている会社</h2>
+<div class="brands"><span>ドコモ</span><span>au</span><span>ソフトバンク</span><span>ワイモバイル</span><span>UQモバイル</span><span>ahamo</span><span>LINEMO</span><span>楽天モバイル</span><span>LIBMO</span></div>
+
+<h2>目的から選ぶ</h2>
+<div class="tiles">
+<a class="tile" href="tools/shindan.html"><div class="ic">🔍</div><b>一番安いプランを知りたい</b><span>30秒スマホ料金診断</span></a>
+<a class="tile" href="tools/tanmatsu.html"><div class="ic">📱</div><b>iPhoneも買い替えたい</b><span>端末代込みの2年総額</span></a>
+<a class="tile" href="tools/norikae.html"><div class="ic">🧮</div><b>乗り換えて得するか知りたい</b><span>何ヶ月で元が取れるか計算</span></a>
+<a class="tile" href="hikari.html"><div class="ic">🏠</div><b>家の光回線を見直したい</b><span>光回線の月額比較</span></a>
+</div>
+
+<h2>最新の料金ニュース</h2>
+<div class="news"><ul id="news"></ul></div>
+<p class="sub">料金やプランが変わったら、毎週確認して更新しています。</p>
+
+<h2>料金の一覧を見る</h2>
+<div class="list">
+<a href="sim.html">格安SIM・オンライン専用プランの料金比較</a>
+<a href="hikari.html">光回線の月額料金比較</a>
+</div>
+</main>
+<footer><a href="privacy.html">プライバシーポリシー・運営者情報</a></footer>
+<script src="assets/plans.js"></script>
+<script>
+const D=window.PLAN_DATA;
+document.getElementById("chk").textContent="料金データ："+D.checked+"時点";
+document.getElementById("news").innerHTML=D.news.map(n=>`<li><time>${n.date}</time>${n.text}</li>`).join("");
+</script>
+</body>
+</html>

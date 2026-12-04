@@ -14,7 +14,7 @@
 
 <h1>格安SIM・オンライン専用プランの料金比較｜使うギガ数で月額がわかる</h1>
 <p class="lead">毎月どれくらいデータを使うかで、いちばん安いサービスは変わります。下でデータ量を選ぶと、各社の月額料金がすぐに並びます。</p>
-<p class="asof">料金は2026年12月5日時点で各公式サイトを確認したものです（税込・音声通話付き・キャンペーン割引なしの通常料金）。申し込む前に必ず公式サイトで最新の料金を確認してください。</p>
+<p class="asof">料金は2026年12月5日時点で各公式サイトを確認したものです（税込・音声通話付き・キャンペーン割引なしの通常料金）。大手やサブブランドを含めて割引後の料金で比べたい人は、<a href="tools/shindan.html">30秒スマホ料金診断</a>がおすすめです。申し込む前に必ず公式サイトで最新の料金を確認してください。</p>
 
 <section class="card">
 <label>毎月使うデータ量
@@ -70,6 +70,17 @@
 <li>Rakuten Linkアプリを使えば国内通話かけ放題（一部対象外の番号あり）</li>
 </ul>
 </section>
+
+<h2>大手キャリア・サブブランドの基本料金</h2>
+<p class="sub">ドコモ・au・ソフトバンクとワイモバイル・UQモバイルは、光回線のセット割や家族割で大きく安くなります。割引まで入れた月額は<a href="tools/shindan.html">30秒スマホ料金診断</a>で計算できます。</p>
+<div class="tablewrap"><table class="cmp"><thead><tr><th>会社・プラン</th><th>データ量と基本料金（割引前）</th><th>光セット割</th><th>家族割</th></tr></thead><tbody id="bigtbl"></tbody></table></div>
+<script src="assets/plans.js"></script>
+<script>
+(function(){const D=window.PLAN_DATA;const ids=["docomo-mini2","docomo-max","au-mini","au-senior","au-valuelink","sb-minifit2","sb-teigaku","ymobile","uq-toku2","uq-komikomi"];
+const y=n=>n.toLocaleString("ja-JP")+"円";
+document.getElementById("bigtbl").innerHTML=ids.map(id=>{const p=D.plans.find(x=>x.id===id);
+return `<tr><th>${p.brand}<br>${p.plan}</th><td>${p.tiers.map(t=>(t[0]>=9999?"無制限":t[0]+"GBまで")+" "+y(t[1])).join("<br>")}${p.age60?"<br><span class=\"sub\">60歳以上が対象</span>":""}</td><td>${p.hikari?"−"+y(p.hikari.amt):"−"}</td><td>${p.family?Object.entries(p.family).map(([k,v])=>(k==="3"?"3人以上":"2人")+" −"+y(v)).join("<br>"):"−"}</td></tr>`}).join("");})();
+</script>
 
 <h2>選び方のポイント</h2>
 <div class="card">
