@@ -33,6 +33,10 @@
 <option value="p11">Pixel 11（最小容量）</option>
 <option value="p10a">Pixel 10a（最小容量）</option>
 </optgroup>
+<optgroup label="一括1円のAndroid（ワイモバイル・乗り換え）">
+<option value="galaxya25">Galaxy A25 5G</option>
+<option value="nubias2">nubia S2</option>
+</optgroup>
 </select></label>
 <label>毎月使うデータ量
 <select id="gb">
@@ -72,10 +76,21 @@
 <li><strong>実質1円（月1円〜）：</strong>返却プログラムを使い、2年後に端末を返す前提で支払いが月1円になる売り方です。返さない場合は残りの支払いが続きます。</li>
 <li>対象機種や条件は在庫や時期で頻繁に変わるため、このページでは公式サイトで価格を確認できたものだけを計算に入れています。申し込む前に、必ず各社の公式オンラインストアで条件を確認してください。</li>
 </ul>
+<p><strong>ワイモバイル公式オンラインストアの表示（2026年12月6日確認・他社からの乗り換え・シンプル3 M/L加入の場合）</strong></p>
+<div class="tablewrap"><table class="cmp"><thead><tr><th>機種</th><th>買い方</th><th>支払額</th><th>端末</th></tr></thead><tbody>
+<tr><th>Galaxy A25 5G</th><td>一括払い</td><td>1円</td><td>手元に残る</td></tr>
+<tr><th>nubia S2</th><td>一括払い</td><td>1円</td><td>手元に残る</td></tr>
+<tr><th>iPhone 16e</th><td>48回払い・25ヶ月目に返却</td><td>総支払額24円（月1円）</td><td>返却する</td></tr>
+<tr><th>Google Pixel 10a</th><td>48回払い・25ヶ月目に返却</td><td>総支払額24円（月1円）</td><td>返却する</td></tr>
+<tr><th>iPhone 16</th><td>48回払い・25ヶ月目に返却</td><td>総支払額2,160円（月90円）</td><td>返却する</td></tr>
+<tr><th>iPhone 17e</th><td>48回払い・25ヶ月目に返却</td><td>総支払額5,496円（月229円）</td><td>返却する</td></tr>
+</tbody></table></div>
+<p class="sub">※ソフトバンク・LINEMOからの乗り換えは対象外。返却する買い方は、25ヶ月目の特典申込と、翌月末までの端末回収・査定完了が条件で、査定基準外の場合は別途22,000円かかります。価格は購入時期などで変わります。</p>
 <h2>価格の確認元（公式サイト）</h2>
 <ul class="src">
 <li>Apple Store iPhone購入ページ（apple.com/jp/shop/buy-iphone）</li>
 <li>Google ストア Pixel 11・Pixel 11 Pro・Pixel 10a（store.google.com/jp）</li>
+<li>ワイモバイル 製品一覧・他社からのりかえ（ymobile.jp/lineup/）</li>
 <li>楽天モバイル iPhone一覧（network.mobile.rakuten.co.jp/product/iphone/）</li>
 <li>ahamo iPhone製品一覧（ahamo.com/products/iphone/）</li>
 <li>各社の料金プランページ（<a href="../sim.html">格安SIMの料金比較</a>を参照）</li>
@@ -101,12 +116,14 @@ const MODELS={
  i18p:{name:"iPhone 18 Pro",maker:219800,makerName:"Apple Store",rakMnp:5331*24,rakNew:5331*24,ahamoMnp:66814},
  iair:{name:"iPhone Air",maker:189800,makerName:"Apple Store",rakMnp:3873*24,rakNew:3873*24,ahamoMnp:null},
  i17:{name:"iPhone 17（256GB）",maker:159800,makerName:"Apple Store",rakMnp:999*24,rakNew:3683*24,ahamoMnp:22033},
- i17e:{name:"iPhone 17e（256GB）",maker:124800,makerName:"Apple Store",rakMnp:24,rakNew:2779*24,ahamoMnp:22033},
- i16:{name:"iPhone 16",maker:139800,makerName:"Apple Store",rakMnp:500*24,rakNew:3265*24,ahamoMnp:22033},
- i16e:{name:"iPhone 16e",maker:null,makerName:"Apple Store",rakMnp:24,rakNew:2183*24,ahamoMnp:null},
+ i17e:{name:"iPhone 17e（256GB）",maker:124800,makerName:"Apple Store",rakMnp:24,rakNew:2779*24,ahamoMnp:22033,ymMnp:5496},
+ i16:{name:"iPhone 16",maker:139800,makerName:"Apple Store",rakMnp:500*24,rakNew:3265*24,ahamoMnp:22033,ymMnp:2160},
+ i16e:{name:"iPhone 16e",maker:null,makerName:"Apple Store",rakMnp:24,rakNew:2183*24,ahamoMnp:null,ymMnp:24},
  p11p:{name:"Pixel 11 Pro",maker:174800,makerName:"Google ストア",rakMnp:null,rakNew:null,ahamoMnp:null},
  p11:{name:"Pixel 11",maker:136800,makerName:"Google ストア",rakMnp:null,rakNew:null,ahamoMnp:null},
- p10a:{name:"Pixel 10a",maker:92800,makerName:"Google ストア",rakMnp:null,rakNew:null,ahamoMnp:null}
+ p10a:{name:"Pixel 10a",maker:92800,makerName:"Google ストア",rakMnp:null,rakNew:null,ahamoMnp:null,ymMnp:24},
+ galaxya25:{name:"Galaxy A25 5G",maker:null,rakMnp:null,rakNew:null,ahamoMnp:null,ymIkkatsu:1},
+ nubias2:{name:"nubia S2",maker:null,rakMnp:null,rakNew:null,ahamoMnp:null,ymIkkatsu:1}
 };
 const D=window.PLAN_DATA;
 const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
@@ -127,6 +144,12 @@ function run(){
  const ah=D.plans.find(p=>p.id==="ahamo"),aa=calcPlan(ah,q);
  if(mnp&&M.ahamoMnp!=null&&aa){rows.push({title:"ahamoで購入（いつでもカエドキプログラム）＋ ahamo",device:M.ahamoMnp,plan:aa.total,keep:false,
    notes:["端末の負担額 "+yen(M.ahamoMnp)+"（乗り換えキャンペーン利用＋23ヶ月目に返却した場合）","プラン "+yen(aa.total)+"/月 × 24ヶ月"]});}
+
+ const ymp=D.plans.find(p=>p.id==="ymobile"),ya=calcPlan(ymp,Object.assign({},q,{gb:Math.max(q.gb,30)}));
+ if(mnp&&ya&&M.ymIkkatsu!=null){rows.push({title:"ワイモバイルで一括購入（一括"+yen(M.ymIkkatsu)+"）＋ ワイモバイル "+ya.gbLabel,device:M.ymIkkatsu,plan:ya.total,keep:true,
+   notes:["端末代 一括"+yen(M.ymIkkatsu)+"（他社からの乗り換え＋シンプル3 M/L加入が条件。ソフトバンク・LINEMOからは対象外）","プラン "+yen(ya.total)+"/月（"+ya.gbLabel+"） × 24ヶ月"]});}
+ if(mnp&&ya&&M.ymMnp!=null){rows.push({title:"ワイモバイルで購入（新トクするサポート）＋ ワイモバイル "+ya.gbLabel,device:M.ymMnp,plan:ya.total,keep:false,
+   notes:["端末の支払い "+yen(M.ymMnp)+"（48回払いで購入し、25ヶ月目に特典申込＋端末回収・査定完了の場合。乗り換え＋シンプル3 M/L加入が条件）","査定基準外の場合は別途22,000円","プラン "+yen(ya.total)+"/月（"+ya.gbLabel+"） × 24ヶ月"]});}
  rows.forEach(r=>r.total=r.device+r.plan*24);
  const keep=rows.filter(r=>r.keep).sort((a,b)=>a.total-b.total),ret=rows.filter(r=>!r.keep).sort((a,b)=>a.total-b.total);
  const card=(r,i)=>`<div class="rank ${i===0?'top':''}"><h3>${r.title}${i===0?'<span class="badge">この中で最安</span>':''}</h3>
