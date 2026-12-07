@@ -123,8 +123,8 @@ function calc(){
  const g=+document.getElementById("gb").value;
  const rows=plans.map(p=>{const h=p.t.find(x=>x[0]>=g);return {n:p.n,note:p.note,v:h?h[1]:null,cap:h?(h[0]>=9999?"無制限":h[0]+"GB"):null};});
  rows.sort((a,b)=>(a.v??1e9)-(b.v??1e9));
- document.getElementById("res").innerHTML='<table class="cmp"><thead><tr><th>サービス</th><th>月額（税込）</th><th>プランの容量</th><th>メモ</th></tr></thead><tbody>'+
- rows.map(r=>`<tr><th>${r.n}</th><td>${r.v?r.v.toLocaleString("ja-JP")+"円":"対応プランなし"}</td><td>${r.cap||"-"}</td><td>${r.note}</td></tr>`).join("")+'</tbody></table>';
+ document.getElementById("res").innerHTML='<div class="tablewrap"><table class="cmp"><thead><tr><th>サービス</th><th>月額（税込）</th><th>プランの容量</th><th>メモ</th></tr></thead><tbody>'+
+ rows.map(r=>`<tr><th>${r.n}</th><td>${r.v?r.v.toLocaleString("ja-JP")+"円":"対応プランなし"}</td><td>${r.cap||"-"}</td><td>${r.note}</td></tr>`).join("")+'</tbody></table></div>';
 }
 document.getElementById("gb").addEventListener("change",calc);calc();
 </script>

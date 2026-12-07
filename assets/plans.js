@@ -1,5 +1,5 @@
 /* スマホ代ラボ 料金データ（税込・円/月）
- * 最終確認日：2026-12-05（各社公式サイト）
+ * 最終確認日：2026-12-07（各社公式サイト）
  * 料金を変えるときは、このファイルだけを直せば診断ツールに反映されます。
  * tiers: [データ上限GB, 月額]（9999 = 無制限）
  * call: short = 5〜10分かけ放題の追加料金（0 = プランに含む / null = 公式で確認できず対象外）
@@ -9,7 +9,7 @@
  * noStack: 光セット割と家族割が重ならないブランド
  */
 window.PLAN_DATA = {
-  checked: "2026年12月5日",
+  checked: "2026年12月7日",
   plans: [
     {id:"docomo-mini2", brand:"ドコモ", plan:"ドコモ mini2", net:"ドコモ回線", color:"#cc0033",
      tiers:[[6,3278],[12,4598]], call:{short:880,long:1980,long60:990},
@@ -35,11 +35,11 @@ window.PLAN_DATA = {
      hikari:{type:"au",amt:1100}, family:{2:660,3:1210}, card:{normal:220,gold:220},
      points:["データ無制限","Pontaパスつき"], src:"au.com/mobile/charge/"},
     {id:"uq-toku2", brand:"UQモバイル", plan:"トクトクプラン2", net:"au回線", color:"#e6007e", noStack:true,
-     tiers:[[5,2948],[30,4048]], call:{short:null,long:null},
+     tiers:[[5,2948],[30,4048]], call:{short:880,long:1980},
      hikari:{type:"au",amt:1100}, family:{2:550,3:550}, card:{normal:220,gold:220},
      points:["5GB以下の月は自動で1,100円引き"], src:"uqwimax.jp/mobile/plan/tokutoku2/"},
     {id:"uq-komikomi", brand:"UQモバイル", plan:"コミコミプランバリュー", net:"au回線", color:"#e6007e",
-     tiers:[[35,3828]], call:{short:0,long:null},
+     tiers:[[35,3828]], call:{short:0,long:1100},
      points:["10分以内の国内通話が無料","Pontaパスつき","初めての加入なら最大13ヶ月 3,168円"], src:"uqwimax.jp/mobile/plan/komikomi-pv/"},
     {id:"sb-minifit2", brand:"ソフトバンク", plan:"ミニフィット2", net:"ソフトバンク回線", color:"#555",
      tiers:[[2,5258],[5,6358]], call:{short:880,long:1980},
@@ -68,6 +68,8 @@ window.PLAN_DATA = {
      aff:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" rel="nofollow sponsored">LIBMO公式サイトを見る</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" alt="">'}
   ],
   news: [
+    {date:"2026年12月", text:"SoftBank 光が「SoftBank 光＋」に名称変更。SoftBank 光・SoftBank Airの月額基本料金が330円値上げ（自動更新なしプラン等は12月利用分から）"},
+    {date:"2026年12月1日", text:"楽天モバイル、海外ローミングの高速データ容量を毎月2GB→10GBに増量"},
     {date:"2026年12月1日", text:"ドコモ「ドコモ mini2」提供開始。ahamoがリニューアル（40GB 3,135円〜）"},
     {date:"2026年11月18日", text:"ワイモバイル「ワイモバ親子割」受付開始（5〜18歳と家族が対象）"},
     {date:"2026年10月1日", text:"ドコモ「ドコモ MAX 60歳以上割」開始（最大3ヶ月）"},
