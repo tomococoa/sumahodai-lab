@@ -14,9 +14,14 @@
 .hero .btn{background:#fff;color:var(--g);font-size:1.1rem;padding:16px 24px;width:100%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:.8rem}
 .hero .meta span{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
-.tile{display:block;background:#fff;border-radius:18px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
-.tile .ic{font-size:1.8rem}.tile b{display:block;margin:6px 0 2px;font-size:1.02rem}.tile span{color:var(--sub);font-size:.85rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
+.tile{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.tile:hover{border-color:var(--g);box-shadow:0 6px 20px rgba(15,138,95,.10);transform:translateY(-1px)}
+.tile .ic{width:46px;height:46px;border-radius:13px;background:var(--g2);color:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tile .tt{flex:1;min-width:0}.tile b{display:block;font-size:1rem;line-height:1.4}.tile span{display:block;color:var(--sub);font-size:.83rem;margin-top:1px}
+.tile .chev{color:#b5c0bc;flex-shrink:0}.tile:hover .chev{color:var(--g)}
+.tile:first-child{background:var(--g);border-color:var(--g);color:#fff}
+.tile:first-child .ic{background:rgba(255,255,255,.18);color:#fff}.tile:first-child span{color:rgba(255,255,255,.85)}.tile:first-child .chev{color:#fff}
 .news{background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .news li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}.news li:last-child{border:none}
 .news ul{padding:0;margin:0}.news time{display:block;color:var(--g);font-weight:700;font-size:.8rem}
@@ -50,10 +55,10 @@
 
 <h2>目的から選ぶ</h2>
 <div class="tiles">
-<a class="tile" href="tools/shindan.html"><div class="ic">🔍</div><b>一番安いプランを知りたい</b><span>30秒スマホ料金診断</span></a>
-<a class="tile" href="tools/tanmatsu.html"><div class="ic">📱</div><b>iPhoneも買い替えたい</b><span>端末代込みの2年総額</span></a>
-<a class="tile" href="tools/norikae.html"><div class="ic">🧮</div><b>乗り換えて得するか知りたい</b><span>何ヶ月で元が取れるか計算</span></a>
-<a class="tile" href="hikari.html"><div class="ic">🏠</div><b>家の光回線を見直したい</b><span>光回線の月額比較</span></a>
+<a class="tile" href="tools/shindan.html"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><div class="tt"><b>一番安いプランを知りたい</b><span>30秒スマホ料金診断</span></div><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="tile" href="tools/tanmatsu.html"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><div class="tt"><b>iPhoneも買い替えたい</b><span>端末代込みの2年総額</span></div><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="tile" href="tools/norikae.html"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><rect x="8" y="6" width="8" height="3.5" rx=".8"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg></div><div class="tt"><b>乗り換えて得するか知りたい</b><span>何ヶ月で元が取れるか計算</span></div><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="tile" href="hikari.html"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M9 14.5a4.2 4.2 0 0 1 6 0M10.8 17.3a1.6 1.6 0 0 1 2.4 0"/></svg></div><div class="tt"><b>家の光回線を見直したい</b><span>光回線の月額比較</span></div><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 </div>
 
 <h2>最新の料金ニュース</h2>
