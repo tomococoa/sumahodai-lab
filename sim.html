@@ -100,6 +100,13 @@ const y=n=>n.toLocaleString("ja-JP")+"円";
 document.getElementById("bigtbl").innerHTML=ids.map(id=>{const p=D.plans.find(x=>x.id===id);
 return `<tr><th>${p.brand}<br>${p.plan}</th><td>${p.tiers.map(t=>(t[0]>=9999?"無制限":t[0]+"GBまで")+" "+y(t[1])).join("<br>")}${p.age60?"<br><span class=\"sub\">60歳以上が対象</span>":""}</td><td>${p.hikari?"−"+y(p.hikari.amt):"−"}</td><td>${p.family?Object.entries(p.family).map(([k,v])=>(k==="3"?"3人以上":"2人")+" −"+y(v)).join("<br>"):"−"}</td></tr>`}).join("");})();
 </script>
+<div class="card svc">
+<h3>ワイモバイルを相談しながら申し込みたい人へ</h3>
+<p>光セット割と家族割のどちらが適用されるかなど、条件が分かりにくいときは、ワイモバイルの正規取扱店「Yステーション」でオンライン申し込みができます。</p>
+<p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+2BCPGY+424K+BYDTU" rel="nofollow sponsored">【Yステーション】お見積り・ご相談はこちら</a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIK8I+2BCPGY+424K+BYDTU" alt=""></p>
+<p class="sub">※ワイモバイル公式（ソフトバンク）ではなく、正規取扱店の窓口です。キャンペーンや条件は申し込み前に必ず確認してください。</p>
+</div>
 
 <h2>選び方のポイント</h2>
 <div class="card">
