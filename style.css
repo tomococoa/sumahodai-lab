@@ -35,3 +35,8 @@ table.cmp tbody th{background:#f3f8f6;white-space:nowrap}
 .btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
 .src{font-size:.85rem;color:var(--sub);overflow-wrap:anywhere}
 @media (max-width:480px){h1{font-size:1.3rem}main{padding:14px 12px 32px}}
+
+/* 診断結果などの「次の一歩」 */
+.cta2 a{display:inline-block;background:#fff;color:#e8590c;border:2px solid #e8590c;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:800}
+.off a{display:block;text-align:center;border:2px solid var(--line);border-radius:12px;padding:12px 18px;color:var(--g);font-weight:800;text-decoration:none;background:#fff}
+.act .sub{font-size:.78rem;margin:4px 0 10px}

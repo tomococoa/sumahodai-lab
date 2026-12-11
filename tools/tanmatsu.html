@@ -150,7 +150,7 @@ function run(){
  if(M.maker){
   D.plans.map(p=>calcPlan(p,q)).filter(Boolean).sort((a,b)=>a.total-b.total).slice(0,3).forEach(r=>{
    rows.push({title:M.makerName+"で一括購入 ＋ "+r.p.brand+" "+r.p.plan,device:M.maker,plan:r.total,keep:true,
-    notes:["端末代 "+yen(M.maker)+"（"+M.makerName+"・一括）","プラン "+yen(r.total)+"/月（"+r.gbLabel+"） × 24ヶ月"],link:r.p.aff?'<p class="cta">'+r.p.aff+'</p>':""});});
+    notes:["端末代 "+yen(M.maker)+"（"+M.makerName+"・一括）","プラン "+yen(r.total)+"/月（"+r.gbLabel+"） × 24ヶ月"],link:planAction(r)});});
  }
  const rak=D.plans.find(p=>p.id==="rakuten"),ra=calcPlan(rak,q);
  const rd=mnp?M.rakMnp:M.rakNew;
@@ -177,5 +177,6 @@ function run(){
 }
 document.querySelectorAll("select").forEach(e=>e.addEventListener("change",run));run();
 </script>
+<script src="../assets/track.js"></script>
 </body>
 </html>

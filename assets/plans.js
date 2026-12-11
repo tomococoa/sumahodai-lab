@@ -52,7 +52,9 @@ window.PLAN_DATA = {
     {id:"ymobile", brand:"ワイモバイル", plan:"シンプル3", net:"ソフトバンク回線", color:"#ff0033", noStack:true,
      tiers:[[5,3278],[30,4378],[35,5478]], call:{short:880,long:1980}, callL:{short:0,long:1100},
      hikari:{type:"sb",amt:1650}, family:{2:1100,3:1100}, card:{normal:330,gold:770},
-     points:["全国の店舗で相談できる","35GBプランは10分かけ放題つき","家族割は2回線目以降が対象"], src:"ymobile.jp/plan/"},
+     points:["全国の店舗で相談できる","35GBプランは10分かけ放題つき","家族割は2回線目以降が対象"], src:"ymobile.jp/plan/",
+     aff:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+2BCPGY+424K+BYDTU" rel="nofollow sponsored">ワイモバイルを正規取扱店【Yステーション】で申し込む</a><img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIK8I+2BCPGY+424K+BYDTU" alt="">',
+     affNote:"※ワイモバイル公式（ソフトバンク）ではなく、正規取扱店Yステーションの窓口です。見積もりや手続きをメール・電話で相談できます。条件は申し込み前に確認してください。"},
     {id:"linemo", brand:"LINEMO", plan:"LINEMOベストプラン", net:"ソフトバンク回線", color:"#06c755",
      tiers:[[3,990],[10,2090]], call:{short:550,long:1650},
      points:["LINEのトーク・通話はデータ消費ゼロ","契約解除料0円"], src:"linemo.jp/plan/"},
@@ -67,6 +69,11 @@ window.PLAN_DATA = {
      points:["余ったデータは翌月に繰り越し","1年以内の解約は月額1ヶ月分の解除料"], src:"libmo.jp/plan/",
      aff:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" rel="nofollow sponsored">LIBMO公式サイトを見る</a><img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+60H7M" alt="">'}
   ],
+  /* 光回線セット割の申し込み先（提携済みの広告があるものだけ） */
+  hikariAff: {
+    sb: {text:"SoftBank 光のキャンペーンを見る（正規代理店）",
+         html:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25ZT0Y+3NMM+61JSI" rel="nofollow sponsored">SoftBank 光のキャンペーンを見る（正規代理店）</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIK8I+25ZT0Y+3NMM+61JSI" alt="">'}
+  },
   news: [
     {date:"2026年12月", text:"SoftBank 光が「SoftBank 光＋」に名称変更。SoftBank 光・SoftBank Airの月額基本料金が330円値上げ（自動更新なしプラン等は12月利用分から）"},
     {date:"2026年12月1日", text:"楽天モバイル、海外ローミングの高速データ容量を毎月2GB→10GBに増量"},
@@ -106,7 +113,27 @@ window.calcPlan = function(p, q){
     if(c){ disc += c; parts.push({label:"カード払い割", amt:-c}); conds.push(q.card === "gold" ? "指定のゴールドカードで支払い" : "指定のクレジットカードで支払い"); }
   }
   return {
-    p, gbLabel: t[0] >= 9999 ? "無制限" : t[0] + "GBまで",
+    p, hik: hik ? p.hikari.type : null, gbLabel: t[0] >= 9999 ? "無制限" : t[0] + "GBまで",
     base: t[1], callAdd, disc, total: base + callAdd - disc, parts, conds
   };
+};
+
+/* 各社の公式ページのURL（確認元 src から作る） */
+window.planUrl = function(p){
+  const s = p.src;
+  const noWww = /^(ahamo\.com|network\.mobile\.rakuten\.co\.jp)/;
+  return "https://" + (noWww.test(s) ? "" : "www.") + s;
+};
+
+/* 診断・シミュレーター結果の「次の一歩」ボタン。広告がないプランは公式サイトへの普通のリンク */
+window.planAction = function(r){
+  const p = r.p; let h = "";
+  if(p.aff){
+    h += '<p class="cta">' + p.aff + '</p>' + (p.affNote ? '<p class="sub">' + p.affNote + '</p>' : '');
+  } else {
+    h += '<p class="off"><a href="' + planUrl(p) + '" target="_blank" rel="noopener">' + p.brand + 'の公式サイトで確認する</a></p>';
+  }
+  const ha = r.hik && window.PLAN_DATA.hikariAff[r.hik];
+  if(ha) h += '<p class="cta2">' + ha.html + '</p><p class="sub">光回線セット割を受けるには、対象の光回線の契約が必要です。特典の内容と条件はリンク先で確認してください。</p>';
+  return '<div class="act">' + h + '</div>';
 };

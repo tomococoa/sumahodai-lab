@@ -38,12 +38,13 @@
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px 0}
 .chip{font-size:.78rem;background:#f1f4f3;border-radius:999px;padding:3px 10px;color:#3d4643}
 .chip.c{background:#fff4e5;color:#8a5300}
-details.more{padding:8px 18px 16px}
+details.more{padding:2px 18px 16px}
 details.more summary{cursor:pointer;color:var(--g);font-weight:700;font-size:.92rem;padding:6px 0}
 .brk{width:100%;font-size:.9rem;border-collapse:collapse;margin-top:6px}.brk td{padding:4px 0;border-bottom:1px dashed var(--line)}.brk td:last-child{text-align:right;white-space:nowrap}
 .brk tr.t td{font-weight:800;border-bottom:none}
 .others .row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:.92rem}
 .others .row b{white-space:nowrap}
+.act{padding:14px 18px 0}.act .cta,.act .cta2{margin:0 0 4px}.act .cta a,.act .cta2 a{display:block;text-align:center}.act .sub{margin:2px 0 10px;font-size:.78rem}
 .again{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0}
 </style>
 <link rel="canonical" href="https://tomococoa.github.io/sumahodai-lab/tools/shindan.html">
@@ -126,13 +127,13 @@ function result(){
   <div class="price">${yen(r.total)}<span> / 月</span></div>
   ${save!=null?`<div class="save ${save<0?'neg':''}">${save>=0?'今より年間 '+yen(save)+' 安くなる':'今より年間 '+yen(-save)+' 高くなる'}</div>`:''}
   <div class="chips">${r.conds.map(c=>`<span class="chip c">条件：${c}</span>`).join("")}${r.p.points.slice(0,2).map(x=>`<span class="chip">${x}</span>`).join("")}</div>
+  ${planAction(r)}
   <details class="more"><summary>料金の内訳と詳しく見る</summary>
    <table class="brk"><tr><td>基本料金（${r.gbLabel}）</td><td>${yen(r.base)}</td></tr>
    ${r.parts.map(x=>`<tr><td>${x.label}</td><td>${x.amt<0?'−'+yen(-x.amt):'＋'+yen(x.amt)}</td></tr>`).join("")}
    <tr class="t"><td>月額</td><td>${yen(r.total)}</td></tr></table>
    <ul class="sub">${r.p.points.map(x=>`<li>${x}</li>`).join("")}</ul>
    <p class="sub">確認元：${r.p.src}</p>
-   ${r.p.aff?`<p class="cta">${r.p.aff}</p>`:''}
   </details></div>`;};
  const top=rs.slice(0,3), rest=rs.slice(3);
  const best=rs[0];
@@ -147,5 +148,6 @@ function result(){
 }
 render();
 </script>
+<script src="../assets/track.js"></script>
 </body>
 </html>
