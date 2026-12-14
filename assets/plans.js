@@ -75,13 +75,14 @@ window.PLAN_DATA = {
          html:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25ZT0Y+3NMM+61JSI" rel="nofollow sponsored">SoftBank 光のキャンペーンを見る（正規代理店）</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIK8I+25ZT0Y+3NMM+61JSI" alt="">'}
   },
   news: [
+    {date:"2026年12月11日", text:"au、ALL STARパック・DAZNパックなどサブスクがセットになった一部の料金プランの新規受付を12月23日で終了と発表（契約中の人はそのまま利用可）"},
     {date:"2026年12月", text:"SoftBank 光が「SoftBank 光＋」に名称変更。SoftBank 光・SoftBank Airの月額基本料金が330円値上げ（自動更新なしプラン等は12月利用分から）"},
+    {date:"2026年12月1日", text:"au・UQ mobile「Netflixおトク割」開始。Netflix広告つきスタンダードが最大5カ月間追加料金なし（申込は2027年3月31日まで）"},
     {date:"2026年12月1日", text:"楽天モバイル、海外ローミングの高速データ容量を毎月2GB→10GBに増量"},
     {date:"2026年12月1日", text:"ドコモ「ドコモ mini2」提供開始。ahamoがリニューアル（40GB 3,135円〜）"},
+    {date:"2026年11月19日", text:"UQモバイル「UQ親子応援割」受付開始（5〜18歳と家族が対象・月1,100円引き×12カ月）"},
     {date:"2026年11月18日", text:"ワイモバイル「ワイモバ親子割」受付開始（5〜18歳と家族が対象）"},
-    {date:"2026年10月1日", text:"ドコモ「ドコモ MAX 60歳以上割」開始（最大3ヶ月）"},
-    {date:"2026年7月1日", text:"ソフトバンクが料金プランを改定（＋110〜550円）"},
-    {date:"2026年6月2日", text:"ソフトバンク「ペイトク2」「テイガク無制限」「ミニフィット2」提供開始"}
+    {date:"2026年10月1日", text:"ドコモ「ドコモ MAX 60歳以上割」開始（最大3ヶ月）"}
   ]
 };
 

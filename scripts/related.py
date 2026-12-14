@@ -25,6 +25,7 @@ TITLES = {
     "articles/senior.html": "60歳以上のスマホプランの選び方",
     "articles/set-wari.html": "光回線のセット割・家族割の仕組み",
     "articles/ymobile-uq.html": "ワイモバイルとUQモバイルの違いは？",
+    "articles/kodomo-sumaho.html": "子ども・学生のスマホが安いプランは？親子割・学割を比較",
 }
 
 RELATED = {
@@ -39,7 +40,8 @@ RELATED = {
     "articles/news-2026-12.html": ["hikari.html", "articles/set-wari.html", "articles/ymobile-uq.html", "sim.html"],
     "articles/senior.html": ["sim.html", "articles/data-check.html", "articles/ymobile-uq.html", "tools/shindan.html"],
     "articles/set-wari.html": ["hikari.html", "articles/ymobile-uq.html", "articles/news-2026-12.html", "tools/shindan.html"],
-    "articles/ymobile-uq.html": ["articles/set-wari.html", "articles/mnp-onestop.html", "articles/senior.html", "sim.html"],
+    "articles/ymobile-uq.html": ["articles/set-wari.html", "articles/mnp-onestop.html", "articles/kodomo-sumaho.html", "sim.html"],
+    "articles/kodomo-sumaho.html": ["articles/ymobile-uq.html", "articles/data-check.html", "tools/tanmatsu.html", "articles/set-wari.html"],
 }
 
 BLOCK_RE = re.compile(r"\n?<!-- related:start -->.*?<!-- related:end -->\n?", re.S)
