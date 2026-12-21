@@ -27,6 +27,7 @@ TITLES = {
     "articles/ymobile-uq.html": "ワイモバイルとUQモバイルの違いは？",
     "articles/kodomo-sumaho.html": "子ども・学生のスマホが安いプランは？親子割・学割を比較",
     "articles/ahamo-linemo-rakuten.html": "ahamo・LINEMO・楽天モバイルの違いは？料金と通話を比較",
+    "articles/esim.html": "eSIMとは？メリット・デメリットと乗り換え・機種変更の手順",
 }
 
 RELATED = {
@@ -37,13 +38,14 @@ RELATED = {
     "tools/tanmatsu.html": ["articles/henkyaku.html", "tools/norikae.html", "sim.html", "articles/mnp-onestop.html"],
     "articles/data-check.html": ["sim.html", "articles/ahamo-linemo-rakuten.html", "tools/shindan.html", "articles/ymobile-uq.html"],
     "articles/henkyaku.html": ["tools/tanmatsu.html", "tools/norikae.html", "articles/mnp-onestop.html", "sim.html"],
-    "articles/mnp-onestop.html": ["tools/norikae.html", "articles/ymobile-uq.html", "sim.html", "articles/henkyaku.html"],
+    "articles/mnp-onestop.html": ["tools/norikae.html", "articles/esim.html", "sim.html", "articles/henkyaku.html"],
     "articles/news-2026-12.html": ["hikari.html", "articles/set-wari.html", "articles/ymobile-uq.html", "sim.html"],
     "articles/senior.html": ["sim.html", "articles/data-check.html", "articles/ymobile-uq.html", "tools/shindan.html"],
     "articles/set-wari.html": ["hikari.html", "articles/ymobile-uq.html", "articles/news-2026-12.html", "tools/shindan.html"],
     "articles/ymobile-uq.html": ["articles/set-wari.html", "articles/mnp-onestop.html", "articles/kodomo-sumaho.html", "sim.html"],
     "articles/kodomo-sumaho.html": ["articles/ymobile-uq.html", "articles/data-check.html", "tools/tanmatsu.html", "articles/set-wari.html"],
     "articles/ahamo-linemo-rakuten.html": ["sim.html", "articles/data-check.html", "articles/ymobile-uq.html", "articles/mnp-onestop.html"],
+    "articles/esim.html": ["articles/mnp-onestop.html", "articles/ahamo-linemo-rakuten.html", "tools/tanmatsu.html", "tools/norikae.html"],
 }
 
 BLOCK_RE = re.compile(r"\n?<!-- related:start -->.*?<!-- related:end -->\n?", re.S)
