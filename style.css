@@ -2,7 +2,9 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
 a{color:var(--g)}
-header{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;position:sticky;top:0;z-index:10}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap}
+.gnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}.gnav::-webkit-scrollbar{display:none}
+.gnav a{white-space:nowrap;font-size:.88rem;font-weight:700;color:#3d4643;text-decoration:none;padding:6px 9px;border-radius:8px}.gnav a:hover,.gnav a[aria-current]{background:var(--g2);color:var(--g)}
 .logo{color:var(--g);font-weight:800;text-decoration:none;font-size:1.15rem;letter-spacing:.02em}
 .logo::before{content:"●";margin-right:6px;font-size:.8em}
 main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
@@ -34,9 +36,15 @@ table.cmp tbody th{background:#f3f8f6;white-space:nowrap}
 .cta a{background:#e8590c}
 .btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
 .src{font-size:.85rem;color:var(--sub);overflow-wrap:anywhere}
+@media (max-width:640px){header{position:static;padding:10px 12px 6px}.gnav{width:100%}}
 @media (max-width:480px){h1{font-size:1.3rem}main{padding:14px 12px 32px}}
 
 /* 診断結果などの「次の一歩」 */
 .cta2 a{display:inline-block;background:#fff;color:#e8590c;border:2px solid #e8590c;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:800}
 .off a{display:block;text-align:center;border:2px solid var(--line);border-radius:12px;padding:12px 18px;color:var(--g);font-weight:800;text-decoration:none;background:#fff}
 .act .sub{font-size:.78rem;margin:4px 0 10px}
+/* 広告ボタンの上の説明（A8の広告は文言を変えられないので、説明はリンクの外に書く） */
+.ctalead{margin:14px 0 6px;font-size:.88rem;font-weight:700;color:#3d4643}.ctalead+.cta,.ctalead+.cta2{margin-top:0}
+.act .ctalead{margin:0 0 4px;text-align:center}
+.next{background:#fff;border-radius:var(--r);padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}.next p{margin:0 0 10px;font-weight:700}.next .btn{display:block;text-align:center;margin:8px 0 0}
+footer a{margin:0 6px}

@@ -6,6 +6,8 @@
 <title>iPhone・Pixelを買うと月いくら？端末代込みの2年総額シミュレーター - スマホ代ラボ</title>
 <meta name="description" content="iPhone 18 Pro・iPhone Air・iPhone 17・17e・16・16e、Pixel 11・11 Pro・10aを、メーカーで買って安いプランで使う場合と、楽天モバイル・ahamoの返却プログラムで買う場合の2年間の総額を比較します。">
 <link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="canonical" href="https://sumahodailab.com/tools/tanmatsu.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="iPhone・Pixelを買うと月いくら？端末代込みの2年総額シミュレーター - スマホ代ラボ">
@@ -13,12 +15,13 @@
 <meta property="og:url" content="https://sumahodailab.com/tools/tanmatsu.html">
 <meta property="og:site_name" content="スマホ代ラボ">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sumahodailab.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f8a5f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "iPhone・Pixelを買うと月いくら？端末代込みの2年総額シミュレーター", "url": "https://sumahodailab.com/tools/tanmatsu.html", "description": "iPhone 18 Pro・iPhone Air・iPhone 17・17e・16・16e、Pixel 11・11 Pro・10aを、メーカーで買って安いプランで使う場合と、楽天モバイル・ahamoの返却プログラムで買う場合の2年間の総額を比較します。", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}</script>
 </head>
 <body>
-<header><a href="../index.html" class="logo">スマホ代ラボ</a></header>
+<header><a href="../index.html" class="logo">スマホ代ラボ</a><nav class="gnav" aria-label="メニュー"><a href="shindan.html">30秒診断</a><a href="../articles/hayamihyo.html">早見表</a><a href="../sim.html">格安SIM</a><a href="../hikari.html">光回線</a><a href="tanmatsu.html" aria-current="page">端末代</a></nav></header>
 <main>
 <p class="pr">【PR】このページには広告（アフィリエイトリンク）が含まれます。計算結果の順位は広告の有無に関係なく、金額だけで決めています。</p>
 
@@ -122,7 +125,7 @@
 </section>
 <!-- related:end -->
 </main>
-<footer><a href="../privacy.html">プライバシーポリシー・運営者情報</a></footer>
+<footer><a href="../about.html">運営者情報・料金の調べ方</a><a href="../privacy.html">プライバシーポリシー</a></footer>
 
 <style>
 .rank{background:#fff;border-radius:10px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:6px solid #ccc}
@@ -160,15 +163,15 @@ function run(){
  if(M.maker){
   D.plans.map(p=>calcPlan(p,q)).filter(Boolean).sort((a,b)=>a.total-b.total).slice(0,3).forEach(r=>{
    rows.push({title:M.makerName+"で一括購入 ＋ "+r.p.brand+" "+r.p.plan,device:M.maker,plan:r.total,keep:true,
-    notes:["端末代 "+yen(M.maker)+"（"+M.makerName+"・一括）","プラン "+yen(r.total)+"/月（"+r.gbLabel+"） × 24ヶ月"],link:planAction(r)});});
+    notes:["端末代 "+yen(M.maker)+"（"+M.makerName+"・一括）","プラン "+yen(r.total)+"/月（"+r.gbLabel+"） × 24ヶ月"],link:planAction(r,["ymobile"])});});
  }
  const rak=D.plans.find(p=>p.id==="rakuten"),ra=calcPlan(rak,q);
  const rd=mnp?M.rakMnp:M.rakNew;
  if(rd!=null&&ra){rows.push({title:"楽天モバイルで購入（買い替え超トクプログラム）＋ 楽天モバイル",device:rd,plan:ra.total,keep:false,
-   notes:["端末の支払い "+yen(rd)+"（24回分。25ヶ月目に機種変更して返却した場合"+(mnp&&M.rakMnp!==M.rakNew?"・乗り換えの場合":"")+"）","返却時に事務手数料3,300円が別途必要。48回払いは楽天カードのみ","プラン "+yen(ra.total)+"/月 × 24ヶ月"]});}
+   notes:["端末の支払い "+yen(rd)+"（24回分。25ヶ月目に機種変更して返却した場合"+(mnp&&M.rakMnp!==M.rakNew?"・乗り換えの場合":"")+"）","返却時に事務手数料3,300円が別途必要。48回払いは楽天カードのみ","プラン "+yen(ra.total)+"/月 × 24ヶ月"],link:planAction(ra)});}
  const ah=D.plans.find(p=>p.id==="ahamo"),aa=calcPlan(ah,q);
  if(mnp&&M.ahamoMnp!=null&&aa){rows.push({title:"ahamoで購入（いつでもカエドキプログラム）＋ ahamo",device:M.ahamoMnp,plan:aa.total,keep:false,
-   notes:["端末の負担額 "+yen(M.ahamoMnp)+"（乗り換えキャンペーン利用＋23ヶ月目に返却した場合）","プラン "+yen(aa.total)+"/月 × 24ヶ月"]});}
+   notes:["端末の負担額 "+yen(M.ahamoMnp)+"（乗り換えキャンペーン利用＋23ヶ月目に返却した場合）","プラン "+yen(aa.total)+"/月 × 24ヶ月"],link:planAction(aa)});}
 
  const ymp=D.plans.find(p=>p.id==="ymobile"),ya=calcPlan(ymp,Object.assign({},q,{gb:Math.max(q.gb,30)}));
  if(mnp&&ya&&M.ymIkkatsu!=null){rows.push({title:"ワイモバイルで一括購入（一括"+yen(M.ymIkkatsu)+"）＋ ワイモバイル "+ya.gbLabel,device:M.ymIkkatsu,plan:ya.total,keep:true,

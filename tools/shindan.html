@@ -6,6 +6,8 @@
 <title>30秒スマホ料金診断｜大手から格安SIMまであなたに一番安いプランがわかる - スマホ代ラボ</title>
 <meta name="description" content="タップするだけの7問で、ドコモ・au・ソフトバンク・ワイモバイル・UQ・ahamo・LINEMO・楽天・LIBMOの中から、光セット割・家族割・カード割まで含めた本当の月額で一番安いプランがわかります。">
 <link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
 <style>
 .wiz{background:#fff;border-radius:20px;padding:22px 18px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);margin-top:8px}
 .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
@@ -54,39 +56,43 @@ details.more summary{cursor:pointer;color:var(--g);font-weight:700;font-size:.92
 <meta property="og:url" content="https://sumahodailab.com/tools/shindan.html">
 <meta property="og:site_name" content="スマホ代ラボ">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sumahodailab.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f8a5f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "30秒スマホ料金診断｜大手から格安SIMまであなたに一番安いプランがわかる", "url": "https://sumahodailab.com/tools/shindan.html", "description": "タップするだけの7問で、ドコモ・au・ソフトバンク・ワイモバイル・UQ・ahamo・LINEMO・楽天・LIBMOの中から、光セット割・家族割・カード割まで含めた本当の月額で一番安いプランがわかります。", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}</script>
 </head>
 <body>
-<header><a href="../index.html" class="logo">スマホ代ラボ</a></header>
+<header><a href="../index.html" class="logo">スマホ代ラボ</a><nav class="gnav" aria-label="メニュー"><a href="shindan.html" aria-current="page">30秒診断</a><a href="../articles/hayamihyo.html">早見表</a><a href="../sim.html">格安SIM</a><a href="../hikari.html">光回線</a><a href="tanmatsu.html">端末代</a></nav></header>
 <main>
 <p class="pr">【PR】このページには広告が含まれます。順位は広告の有無に関係なく、計算した月額だけで決めています。</p>
-<div id="app"></div>
+<h1 id="ttl">30秒スマホ料金診断</h1>
+<p class="lead" id="ld">タップするだけの7問で、大手から格安SIMまで15プランの中から、割引まで入れた本当の月額で一番安いプランがわかります。</p>
+<div id="app"><noscript><p>診断にはJavaScriptが必要です。使えない場合は<a href="../articles/hayamihyo.html">スマホ代の早見表</a>をご覧ください。</p></noscript></div>
 
 <section class="note" id="notes">
 <h2>計算のルール</h2>
 <ul>
-<li>料金は<span id="chk"></span>時点で各社の公式サイトを確認した税込の月額です。キャンペーンや期間限定の割引は含みません。</li>
+<li>料金は<span id="chk">2026年12月22日</span>時点で各社の公式サイトを確認した税込の月額です。キャンペーンや期間限定の割引は含みません。</li>
 <li>光回線セット割・家族割・カード払い割は、診断で選んだ条件に当てはまる場合だけ引いています。光回線やカードの料金そのものは含みません。</li>
 <li>通話は「短い電話をときどき」が5〜10分かけ放題、「長電話が多い」が24時間かけ放題の料金です。楽天モバイルはRakuten Linkアプリでの通話です。公式サイトで料金を確認できなかったかけ放題の組み合わせは、結果に出していません。</li>
+<li>60歳以上の人は、各社の60歳以上向けの通話割引を入れて計算しています。</li>
 <li>ユニバーサルサービス料、端末代、初期費用は含みません。申し込む前に必ず各社の公式サイトで確認してください。</li>
 </ul>
-<p>スマホも一緒に買うなら<a href="tanmatsu.html">端末代込みの2年総額シミュレーター</a>、乗り換えの初期費用まで含めた損得は<a href="norikae.html">乗り換え損益シミュレーター</a>へ。</p>
+<p>条件ごとの1位を一覧で見たい人は<a href="../articles/hayamihyo.html">スマホ代の早見表</a>へ。スマホも一緒に買うなら<a href="tanmatsu.html">端末代込みの2年総額シミュレーター</a>、乗り換えの初期費用まで含めた損得は<a href="norikae.html">乗り換え損益シミュレーター</a>へ。</p>
 </section>
 <!-- related:start -->
 <section class="related">
 <h2>あわせて読みたい</h2>
 <div class="list">
-<a href="../sim.html">格安SIM・オンライン専用プランの料金比較</a>
-<a href="../articles/data-check.html">スマホのデータ使用量の確認方法｜自分に合うギガ数の決め方</a>
+<a href="../articles/hayamihyo.html">スマホ代の早見表｜ギガ数・家族・光回線別の一番安いプラン</a>
+<a href="../articles/data-check.html">携帯のギガ数を確認する方法｜8社のアプリ別の見方と目安</a>
 <a href="norikae.html">スマホ乗り換え損益シミュレーター｜何ヶ月で元が取れる？</a>
 <a href="../articles/set-wari.html">光回線のセット割・家族割の仕組み</a>
 </div>
 </section>
 <!-- related:end -->
 </main>
-<footer><a href="../privacy.html">プライバシーポリシー・運営者情報</a></footer>
+<footer><a href="../about.html">運営者情報・料金の調べ方</a><a href="../privacy.html">プライバシーポリシー</a></footer>
 
 <script src="../assets/plans.js"></script>
 <script src="../assets/icons.js"></script>
@@ -118,10 +124,10 @@ let step=0; const A={};
 const app=document.getElementById("app");
 const yen=n=>Math.round(n).toLocaleString("ja-JP")+"円";
 function render(){
+ document.getElementById("ld").style.display=step===0?"":"none"; document.getElementById("ttl").style.display=step===0?"":"none";
  if(step>=STEPS.length) return result();
  const s=STEPS[step];
- app.innerHTML=`${step===0?`<h1>30秒スマホ料金診断</h1><p class="lead">タップするだけの7問で、大手から格安SIMまで${D.plans.length}プランの中から、割引まで入れた本当の月額で一番安いプランがわかります。</p>`:""}
- <div class="wiz"><div class="bar"><i style="width:${(step/STEPS.length)*100}%"></i></div>
+ app.innerHTML=` <div class="wiz"><div class="bar"><i style="width:${(step/STEPS.length)*100}%"></i></div>
  <div class="stepno">質問 ${step+1} / ${STEPS.length}</div><div class="qq">${s.q}</div>${s.h?`<p class="hint">${s.h}</p>`:'<p class="hint"></p>'}
  <div class="choices">${s.c.map(c=>`<button class="choice" data-v="${c[0]}">${c[1]?`<span class="ic">${ICON(c[1])}</span>`:''}<span class="tx">${c[2]}${c[3]?`<small>${c[3]}</small>`:''}</span>${ICON_CHEVRON}</button>`).join("")}</div>
  <div class="nav">${step>0?'<button class="back" id="back">← 1つ戻る</button>':'<span></span>'}</div></div>`;
@@ -150,11 +156,17 @@ function result(){
  const best=rs[0];
  app.innerHTML=`<div class="res-head"><div class="stepno">診断結果</div>
  <p class="big plus">${best?`${best.p.brand}が月 ${yen(best.total)} で一番安い`:'条件に合うプランがありません'}</p>
- ${cur&&best?`<p class="sub">今の月${yen(cur)}と比べて、年間で約${yen(Math.max(0,(cur-best.total)*12))}の節約</p>`:''}
+ ${cur&&best?(cur>best.total?`<p class="sub">今の月${yen(cur)}と比べて、年間で約${yen((cur-best.total)*12)}の節約</p>`:`<p class="sub">今の月${yen(cur)}より安いプランはありませんでした。今のままがお得です。</p>`):''}
  <span class="asof">料金データ：${D.checked}時点</span></div>
  ${top.map(card).join("")}
  ${rest.length?`<details class="more others"><summary>ほかの${rest.length}プランも見る</summary>${rest.map((r,i)=>`<div class="row"><span>${i+4}. ${r.p.brand} ${r.p.plan}<br><span class="sub">${r.gbLabel}${r.conds.length?'・'+r.conds.length+'つの割引条件あり':''}</span></span><b>${yen(r.total)}</b></div>`).join("")}</details>`:''}
- <div class="again"><button class="btn" id="re">もう一度診断する</button><a class="btn ghost" href="tanmatsu.html">端末代も含めて計算</a></div>`;
+ <div class="next"><p>次に確かめること</p>
+ ${best&&cur?`<a class="btn ghost" id="nk" href="norikae.html">手数料を入れても得か計算する</a>`:''}
+ <a class="btn ghost" href="../articles/mnp-onestop.html">今の番号のまま乗り換える手順を見る</a>
+ <a class="btn ghost" href="tanmatsu.html">端末代も含めて計算する</a></div>
+ <div class="again"><button class="btn" id="re">もう一度診断する</button></div>`;
+ if(typeof gtag==="function") gtag("event","shindan_complete");
+ const nk=document.getElementById("nk"); if(nk) nk.onclick=()=>{try{sessionStorage.setItem("norikae",JSON.stringify({cur:cur,nxt:best.total,name:best.p.brand+" "+best.p.plan}))}catch(e){}};
  document.getElementById("re").onclick=()=>{step=0;render();window.scrollTo({top:0});};
 }
 render();
