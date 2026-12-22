@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tomococoa.github.io/sumahodai-lab/sitemap.xml
+Sitemap: https://sumahodailab.com/sitemap.xml
