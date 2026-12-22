@@ -48,3 +48,5 @@ table.cmp tbody th{background:#f3f8f6;white-space:nowrap}
 .act .ctalead{margin:0 0 4px;text-align:center}
 .next{background:#fff;border-radius:var(--r);padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}.next p{margin:0 0 10px;font-weight:700}.next .btn{display:block;text-align:center;margin:8px 0 0}
 footer a{margin:0 6px}
+/* 早見表：スマホの幅でも横に動かさず全部の列が見えるようにする */
+@media (max-width:640px){[data-hayami] table.cmp{min-width:0;font-size:.8rem}[data-hayami] table.cmp th,[data-hayami] table.cmp td{padding:9px 7px;white-space:normal;overflow-wrap:anywhere}}
