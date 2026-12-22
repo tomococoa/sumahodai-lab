@@ -2,7 +2,7 @@
 
 Bing, Yandex, Seznam, Naver etc. share submissions made to api.indexnow.org.
 Run by .github/workflows/indexnow.yml after every push to main.
-Env: SITE_BASE (https://tomococoa.github.io/<repo>), SITE_DIR (folder Pages serves),
+Env: SITE_BASE (https://sumahodailab.com), SITE_DIR (folder Pages serves),
      INDEXNOW_KEY, MODE (all|changed), BEFORE, AFTER (commit shas for "changed").
 """
 import json, os, re, subprocess, sys, time, urllib.request
