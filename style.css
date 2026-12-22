@@ -50,3 +50,4 @@ table.cmp tbody th{background:#f3f8f6;white-space:nowrap}
 footer a{margin:0 6px}
 /* 早見表：スマホの幅でも横に動かさず全部の列が見えるようにする */
 @media (max-width:640px){[data-hayami] table.cmp{min-width:0;font-size:.8rem}[data-hayami] table.cmp th,[data-hayami] table.cmp td{padding:9px 7px;white-space:normal;overflow-wrap:anywhere}}
+@media (max-width:640px){table.cmp:not(:has(tr>:nth-child(4))){min-width:0}table.cmp:not(:has(tr>:nth-child(4))) th,table.cmp:not(:has(tr>:nth-child(4))) td{padding:9px 8px;white-space:normal;overflow-wrap:anywhere}table.cmp:not(:has(tr>:nth-child(4))) tbody th{min-width:5.2em}}
