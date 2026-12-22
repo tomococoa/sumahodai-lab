@@ -33,7 +33,7 @@ function share(){
 root.HAYAMI = {
   solo: () => table(["使うギガ数","電話はほぼしない","短い電話をときどき","長電話が多い"],
     GB.map(([g,l]) => [l, cell(best({gb:g})), cell(best({gb:g,call:"short"})), cell(best({gb:g,call:"long"}))])),
-  net: () => table(["家の光回線","ギガ数","大手・サブブランドの最安<br>（セット割込み）","セット割のない会社の最安"],
+  net: () => table(["家の光回線","ギガ数","大手・サブブランドの最安<br>（セット割込み）","オンライン専用・格安SIMの最安<br>（セット割なし）"],
     [["sb","SoftBank 光"],["au","auひかりなど"],["docomo","ドコモ光"]].flatMap(([h,l]) => [[3,"3GB"],[20,"20GB"],[30,"30GB"]].map(([g,gl]) =>
       [l, gl, cell(best({gb:g,hikari:h}, BIG)), cell(best({gb:g}, r => !BIG(r)))]))),
   family: () => table(["1人あたり","2人の合計","3人の合計","4人の合計"],
