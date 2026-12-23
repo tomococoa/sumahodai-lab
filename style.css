@@ -135,6 +135,10 @@ table.cmp tbody th{background:#f3f8f6;white-space:nowrap}
 
 .svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px;align-items:start}.svcs .card{margin:0}
 
+/* 表の数字を途中で折り返さない（はみ出すときは表だけ横に動かす） */
+.tablewrap table,.tbl{overflow-wrap:break-word}
+@media (max-width:640px){table.cmp:has(tr>:nth-child(5)){min-width:740px}table.cmp:has(tr>:nth-child(5)) tbody th{white-space:normal;min-width:8em}}
+
 /* 早見表：スマホの幅でも横に動かさず全部の列が見えるようにする */
 @media (max-width:640px){[data-hayami] table.cmp{min-width:0;font-size:.8rem}[data-hayami] table.cmp th,[data-hayami] table.cmp td{padding:9px 7px;white-space:normal}}
 @media (max-width:640px){table.cmp:not(:has(tr>:nth-child(4))){min-width:0}table.cmp:not(:has(tr>:nth-child(4))) th,table.cmp:not(:has(tr>:nth-child(4))) td{padding:9px 8px;white-space:normal}table.cmp:not(:has(tr>:nth-child(4))) tbody th{min-width:5.2em}}
