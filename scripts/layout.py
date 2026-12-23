@@ -6,7 +6,7 @@
 import os, posixpath, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-VER = "2026122402"  # style.css・assets/*.js を変えたら日付を上げる（古い見た目が残らないようにする）
+VER = "2026122403"  # style.css・assets/*.js を変えたら日付を上げる（古い見た目が残らないようにする）
 ICON = {
  "home": '<path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M9.5 20.5v-6h5v6"/>',
  "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
