@@ -12,7 +12,13 @@ os.chdir(ROOT)
 BASE = "https://sumahodailab.com/"
 A8 = {
     "4BIJFU+AL1FXU+4SHG+5YRHE": ["【おてがる光】"],
+    "4BIJFU+AL1FXU+4SHG+5YJRM": ["複雑な条件なし！契約期間しばりなし光回線【おてがる光】"],
     "4BIJFU+ALMVJM+1QFI+354KNM": ["DTI 光"],
+    "4BIJFU+ALMVJM+1QFI+354SDE": ["【DTI 光】 最低利用期間も違約金もなし！！"],
+    "4BIJFU+AM8B5E+447K+BYLJM": ["【＠nifty光】キャンペーン実施中！"],
+    "4BIJFU+B2B0HE+348K+2Z8T76": ["九州のネット回線ならBBIQがおトク！"],
+    "4BIK8I+25EDF6+5W58+5YJRM": ["データ無制限・国内通話無料・楽天ポイントでお得に使える【楽天モバイル】"],
+    "4BIK8I+25ZT0Y+3NMM+614CY": ["【SoftBank光キャンペーン】新規・転用・事業者変更申込でキャッシュバック！"],
     "4BIJFU+AM8B5E+447K+BWVTE": ["【＠nifty光】"],
     "4BIJFU+B0IPO2+3UM0+5YRHE": ["格安SIMなら【ＬＩＢＭＯ】"],
     "4BIJFU+B2B0HE+348K+2Z861U": ["BBIQキャンペーン"],
@@ -71,5 +77,10 @@ for f in pages + ["assets/plans.js"]:
         a8(f, c, t)
 if subprocess.run(["node", "scripts/hayami_build.js", "--check"]).returncode:
     err.append("早見表かトップの新着が古い: node scripts/hayami_build.js を実行")
+if subprocess.run([sys.executable, "scripts/layout.py", "--check"]).returncode:
+    err.append("ヘッダー・フッターが古い: python3 scripts/layout.py を実行")
+hk = open("hikari.html", encoding="utf-8").read()
+for v in re.findall(r"data-hk>([^<]+)<", open("index.html", encoding="utf-8").read()):
+    if v + "円" not in hk: err.append(f"index.html: 光回線の料金 {v}円 が hikari.html にない（片方だけ直していないか確認）")
 print("\n".join(err) or f"問題なし（{len(pages)}ページ）")
 sys.exit(bool(err))

@@ -6,28 +6,63 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>スマホ代ラボ｜30秒で、あなたに一番安いスマホプランがわかる</title>
 <meta name="description" content="ドコモ・au・ソフトバンク・ワイモバイル・UQ・ahamo・LINEMO・楽天・LIBMOを、光セット割・家族割まで含めた本当の月額で比較。タップするだけの無料診断と、端末代込みの総額シミュレーター。">
-<link rel="stylesheet" href="style.css?v=20261222">
+<link rel="stylesheet" href="style.css?v=20261224">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <style>
-.hero{background:linear-gradient(160deg,#0f8a5f,#0b6e4b);color:#fff;border-radius:24px;padding:28px 22px 24px;margin-top:6px;box-shadow:0 10px 30px rgba(15,138,95,.25)}
-.hero h1{color:#fff;font-size:1.65rem;margin:0 0 8px}
-.hero p{margin:0 0 18px;opacity:.92}
-.hero .btn{background:#fff;color:var(--g);font-size:1.1rem;padding:16px 24px;width:100%;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:.8rem}
-.hero .meta span{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
-.tile{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
-.tile:hover{border-color:var(--g);box-shadow:0 6px 20px rgba(15,138,95,.10);transform:translateY(-1px)}
-.tile .ic{width:46px;height:46px;border-radius:13px;background:var(--g2);color:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.tile .tt{flex:1;min-width:0}.tile b{display:block;font-size:1rem;line-height:1.4}.tile span{display:block;color:var(--sub);font-size:.83rem;margin-top:1px}
-.tile .chev{color:#b5c0bc;flex-shrink:0}.tile:hover .chev{color:var(--g)}
-.tile:first-child{background:var(--g);border-color:var(--g);color:#fff}
-.tile:first-child .ic{background:rgba(255,255,255,.18);color:#fff}.tile:first-child span{color:rgba(255,255,255,.85)}.tile:first-child .chev{color:#fff}
-.news{background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.news li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}.news li:last-child{border:none}
-.news ul{padding:0;margin:0}.news time{display:block;color:var(--g);font-weight:700;font-size:.8rem}
-.brands{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.brands span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem}
+.hero{background:linear-gradient(135deg,#0b7d55 0%,#075c3f 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-in{max-width:1080px;margin:0 auto;padding:34px 16px 128px;display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:2.5rem;line-height:1.3;margin:0 0 12px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#ffd43b}
+.hero p{margin:0;font-size:1.05rem;opacity:.95;max-width:30em}
+.hero .hpr{font-size:.78rem;opacity:.85;margin-bottom:10px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:.88rem;font-weight:700}
+.hero .meta span::before{content:"✓";color:#ffd43b;margin-right:6px}
+.hero img{width:100%;max-width:400px;margin:0 auto;display:block;border-radius:18px}
+main.home{padding-top:0;margin-top:-104px;position:relative;z-index:2}
+.finder{background:#fff;border-radius:20px;padding:24px 24px 26px;box-shadow:0 12px 40px rgba(7,60,40,.16)}
+.finder h2{margin:0 0 14px;font-size:1.35rem;text-align:center}
+.q{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;align-items:center;margin-bottom:12px}
+.q>b{font-size:.95rem;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opt{font-family:inherit;border:1.5px solid #c9d5d0;background:#fff;border-radius:10px;padding:9px 4px;font-size:1rem;font-weight:800;color:var(--ink);cursor:pointer;line-height:1.35}
+.opt small{display:block;font-size:.72rem;font-weight:600;color:var(--sub)}
+.opt:hover{border-color:var(--g)}
+.opt[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.opt[aria-pressed=true] small{color:#d6efe4}
+.res-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;margin:22px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.res-h b{font-size:1.12rem}.res-h span{font-size:.82rem;color:var(--sub)}
+.deeper{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--g2);border-radius:14px;padding:16px 18px;margin-top:16px}
+.deeper p{margin:0;font-weight:700;line-height:1.6}.deeper p small{display:block;font-weight:500;color:var(--sub);font-size:.85rem}
+.deeper .btn{white-space:nowrap;font-size:1.05rem}
+.barbox{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;background:#fff;border-radius:20px;padding:26px 24px;box-shadow:var(--sh);align-items:center}
+.brow{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:center;margin:9px 0;font-size:.9rem;font-weight:700;line-height:1.4}
+.brow .t{height:34px}.brow .t i{display:flex;align-items:center;justify-content:flex-end;height:100%;min-width:88px;border-radius:0 8px 8px 0;background:#b7c4be;color:#22302b;font-style:normal;font-weight:800;padding:0 10px;white-space:nowrap}
+.brow.g .t i{background:var(--g);color:#fff}
+.cut{text-align:center}.cut p{margin:0;font-weight:700}.cut .n{font-size:2.7rem;font-weight:800;color:var(--g);line-height:1.2;letter-spacing:-.01em}.cut .n small{font-size:1.1rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-decoration:none;color:var(--ink);line-height:1.5}
+.tile:hover{border-color:var(--g);box-shadow:var(--sh)}
+.tile svg{width:44px;height:44px;padding:9px;border-radius:12px;background:var(--g2);color:var(--g);display:block;margin-bottom:10px}
+.tile b{display:block}.tile span{color:var(--sub);font-size:.85rem}
+.arts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.arts a{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--sh);text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.55;display:block}
+.arts a:hover{color:var(--g)}
+.arts img{width:100%;height:auto;aspect-ratio:2/1;display:block}.arts span{display:block;padding:10px 12px 14px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.news{background:#fff;border-radius:16px;padding:6px 18px;box-shadow:var(--sh)}
+.news ul{padding:0;margin:0}.news li{list-style:none;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.65}.news li:last-child{border:none}
+.news time{display:block;color:var(--g);font-weight:700;font-size:.8rem}
+.trust{background:#fff;border-radius:16px;padding:8px 18px 16px;box-shadow:var(--sh)}
+.trust li{margin:9px 0;line-height:1.65;font-size:.95rem}.trust ul{padding-left:1.2em;margin:0 0 8px}
+.home h2{margin-top:2.4em}.home .finder h2{margin-top:0}
+@media (max-width:900px){.tiles,.arts{grid-template-columns:1fr 1fr}.barbox,.two{grid-template-columns:1fr}.two{gap:0}}
+@media (max-width:760px){
+ .hero-in{grid-template-columns:1fr;padding:22px 16px 92px}.hero img{display:none}.hero h1{font-size:1.85rem}.hero p{font-size:.98rem}
+ main.home{margin-top:-74px}.finder{padding:18px 14px 18px}.q{grid-template-columns:1fr;gap:6px}.opts{grid-template-columns:repeat(3,1fr)}
+ .deeper{flex-direction:column;align-items:stretch;text-align:center}.barbox{padding:18px 14px}.brow{grid-template-columns:96px 1fr;font-size:.82rem;gap:8px}
+}
+@media (max-width:480px){.arts{gap:10px}.arts a{font-size:.85rem}.tile{padding:14px 12px}.cut .n{font-size:2.2rem}}
 </style>
 <link rel="canonical" href="https://sumahodailab.com/">
 <meta property="og:type" content="website">
@@ -38,63 +73,116 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://sumahodailab.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f8a5f">
+<meta name="theme-color" content="#0b7d55">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "スマホ代ラボ", "url": "https://sumahodailab.com/", "description": "ドコモ・au・ソフトバンク・ワイモバイル・UQ・ahamo・LINEMO・楽天・LIBMOを、光セット割・家族割まで含めた本当の月額で比較。タップするだけの無料診断と、端末代込みの総額シミュレーター。", "inLanguage": "ja"}</script>
 </head>
 <body>
-<header><a href="index.html" class="logo">スマホ代ラボ</a><nav class="gnav" aria-label="メニュー"><a href="tools/shindan.html">30秒診断</a><a href="articles/hayamihyo.html">早見表</a><a href="sim.html">格安SIM</a><a href="hikari.html">光回線</a><a href="tools/tanmatsu.html">端末代</a></nav></header>
-<main>
-<p class="pr">【PR】当サイトは広告（アフィリエイトリンク）を含みます。比較の順位は広告の有無に関係なく、料金だけで決めています。</p>
-
-<section class="hero">
-<h1>一番安いスマホが、<br>30秒でわかる。</h1>
-<p>質問はタップするだけの7つ。光回線のセット割や家族割まで入れた「本当の月額」で比べます。</p>
-<a class="btn" href="tools/shindan.html">無料で診断をはじめる →</a>
-<div class="meta"><span>登録不要</span><span>入力内容は送信されません</span><span id="chk">料金データ：2026年12月22日時点</span></div>
+<header><div class="hd-in"><a href="index.html" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b7d55"/><rect x="9.5" y="5.5" width="13" height="21" rx="3" fill="#fff"/><path d="M13 20v-3M16 20v-6M19 20v-9" stroke="#0b7d55" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 23.6h3" stroke="#0b7d55" stroke-width="1.4" stroke-linecap="round"/></svg>スマホ代ラボ</a><nav class="gnav" aria-label="メニュー"><a href="tools/shindan.html">30秒診断</a><a href="articles/hayamihyo.html">早見表</a><a href="sim.html">格安SIM</a><a href="hikari.html">光回線</a><a href="tools/tanmatsu.html">端末代</a></nav><a class="hd-cta" href="tools/shindan.html">無料で診断</a></div></header>
+<section class="hero"><div class="hero-in"><div>
+<p class="hpr">【PR】このサイトは広告（アフィリエイトリンク）を含みます</p>
+<h1>いちばん安いスマホ代が、<br><em>その場で</em>わかる。</h1>
+<p>大手から格安SIMまで9社15プラン。各社の公式サイトで確かめた料金を、同じ条件で並べます。</p>
+<div class="meta"><span>登録不要・無料</span><span>順位は料金だけで決定</span><span id="chk">料金データ：2026年12月22日時点</span></div>
+</div><img src="assets/img/unlimited.svg" width="400" height="200" alt=""></div></section>
+<main class="wide home">
+<section class="finder" data-pos="top_finder" aria-label="その場で料金比較">
+<h2>使い方を選ぶと、安い順に並びます</h2>
+<div class="q"><b>1か月に使うギガ数</b><div class="opts" data-k="gb"><button class="opt" data-v="3">3GB<small>ほぼWi-Fi</small></button><button class="opt" data-v="10">10GB<small>SNS中心</small></button><button class="opt" data-v="20" aria-pressed="true">20GB<small>動画を少し</small></button><button class="opt" data-v="30">30GB<small>動画をよく見る</small></button><button class="opt" data-v="60">60GB<small>テザリングも</small></button><button class="opt" data-v="100">無制限<small>気にせず使う</small></button></div></div>
+<div class="q"><b>電話（LINE通話は除く）</b><div class="opts c3" data-k="call"><button class="opt" data-v="none" aria-pressed="true">ほぼしない</button><button class="opt" data-v="short">ときどき<small>5〜10分以内</small></button><button class="opt" data-v="long">長電話が多い<small>24時間かけ放題</small></button></div></div>
+<div class="res-h"><b id="rt">20GB・電話はほぼしない人の安い順</b><span id="rn">割引なし・税込・かけ放題なしの月額</span></div>
+<div class="deals" id="deals" aria-live="polite"><article class="deal top1"><div class="rk">1</div><div class="who"><b>LIBMO</b><small>超なっとくプラン｜20GBまで・ドコモ回線</small></div><div class="yen">月 <b>1,980</b>円</div><div class="go"><p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+5YRHE" rel="nofollow sponsored">格安SIMなら【ＬＩＢＭＯ】</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+5YRHE" alt=""></p></div><ul class="chips"><li>余ったデータは翌月に繰り越し</li><li>1年以内の解約は月額1ヶ月分の解除料</li></ul></article><article class="deal"><div class="rk">2</div><div class="who"><b>楽天モバイル</b><small>Rakuten最強プラン｜20GBまで・楽天回線</small></div><div class="yen">月 <b>2,178</b>円</div><div class="go"><p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25EDF6+5W58+5YRHE" rel="nofollow sponsored">【楽天モバイル】</a><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIK8I+25EDF6+5W58+5YRHE" alt=""></p></div><ul class="chips"><li>Rakuten Linkアプリで国内通話かけ放題</li><li>20GBを超えるとデータ無制限</li></ul></article><article class="deal"><div class="rk">3</div><div class="who"><b>LINEMO</b><small>LINEMOベストプランV｜30GBまで・ソフトバンク回線</small></div><div class="yen">月 <b>2,970</b>円</div><div class="go"><p class="off"><a href="https://www.linemo.jp/plan/" target="_blank" rel="noopener">公式サイトを見る</a></p></div><ul class="chips"><li>5分以内の国内通話が無料</li><li>LINEのトーク・通話はデータ消費ゼロ</li></ul></article></div>
+<p class="sub">※並び順は広告の有無に関係なく、月額だけで決めています。1社につき一番安いプランを1つ表示。事務手数料、端末代、期間限定の割引、家族割、光セット割は入れていません。</p>
+<div class="deeper"><p>家族割や光セット割も使える人は、順位が変わります<small>タップだけの7問。大手・サブブランドの割引まで入れた「本当の月額」で比べます。</small></p><a class="btn" href="tools/shindan.html">30秒診断をはじめる →</a></div>
 </section>
 
-<h2>比べている会社</h2>
-<div class="brands"><span>ドコモ</span><span>au</span><span>ソフトバンク</span><span>ワイモバイル</span><span>UQモバイル</span><span>ahamo</span><span>LINEMO</span><span>楽天モバイル</span><span>LIBMO</span></div>
+<h2>大手の無制限プランから変えると、これだけ変わる</h2>
+<section class="barbox" data-pos="top_bars">
+<div>
+<div class="brow"><span>ドコモ MAX</span><div class="t"><i style="width:100%" data-w="docomo-max:100"><span data-price="docomo-max:100">8,448</span>円</i></div></div>
+<div class="brow"><span>au バリューリンク</span><div class="t"><i style="width:95%" data-w="au-valuelink:100"><span data-price="au-valuelink:100">8,008</span>円</i></div></div>
+<div class="brow"><span>ソフトバンク テイガク無制限</span><div class="t"><i style="width:95%" data-w="sb-teigaku:100"><span data-price="sb-teigaku:100">8,008</span>円</i></div></div>
+<div class="brow g"><span>楽天モバイル 無制限</span><div class="t"><i style="width:39%" data-w="rakuten:100"><span data-price="rakuten:100">3,278</span>円</i></div></div>
+<p class="sub">※データ無制限で使ったときの月額（税込・割引なし・かけ放題なし）。家族割や光セット割を使っている人は、差が小さくなります。</p>
+</div>
+<div class="cut"><p>ドコモ MAX → 楽天モバイル<br>無制限のまま、1年で</p><p class="n"><span data-save="docomo-max:rakuten:100">62,040</span><small>円安い</small></p>
+<p class="ctalead">楽天モバイルの公式サイトで料金を確認する</p>
+<p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25EDF6+5W58+5YJRM" rel="nofollow sponsored">データ無制限・国内通話無料・楽天ポイントでお得に使える【楽天モバイル】</a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIK8I+25EDF6+5W58+5YJRM" alt=""></p></div>
+</section>
 
-<h2>目的から選ぶ</h2>
+<h2>迷ったら、使い方で選ぶ</h2>
+<section class="picks" data-pos="top_picks">
+<article class="pick"><img src="assets/img/unlimited.svg" width="400" height="200" alt="" loading="lazy"><div class="in"><p class="for">ギガも電話も気にしたくない人</p><h3>楽天モバイル</h3><p class="price"><span>無制限 月<b data-price="rakuten:100">3,278</b>円</span></p><ul><li>使わない月は自動で下がる（3GBまで<span data-price="rakuten:3">1,078</span>円、20GBまで<span data-price="rakuten:20">2,178</span>円）</li><li>Rakuten Linkアプリからの国内通話がかけ放題（一部対象外の番号あり）</li></ul><div class="foot"><p class="ctalead">楽天モバイルの公式サイトへ</p><p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25EDF6+5W58+5YJRM" rel="nofollow sponsored">データ無制限・国内通話無料・楽天ポイントでお得に使える【楽天モバイル】</a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIK8I+25EDF6+5W58+5YJRM" alt=""></p><a class="more" href="articles/ahamo-linemo-rakuten.html">ahamo・LINEMOとの違いを見る</a></div></div></article>
+<article class="pick"><img src="assets/img/saving.svg" width="400" height="200" alt="" loading="lazy"><div class="in"><p class="for">使う量が毎月だいたい同じ人</p><h3>LIBMO</h3><p class="price"><span>20GB 月<b data-price="libmo:20">1,980</b>円</span></p><ul><li>ドコモ回線。5GBから60GBまで5段階から選べる</li><li>余ったデータは翌月に繰り越し</li><li>1年以内の解約は、月額1か月分の解除料がかかる</li></ul><div class="foot"><p class="ctalead">LIBMOの公式サイトへ</p><p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+5YRHE" rel="nofollow sponsored">格安SIMなら【ＬＩＢＭＯ】</a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+5YRHE" alt=""></p><a class="more" href="sim.html">格安SIMの料金を全部比べる</a></div></div></article>
+<article class="pick"><img src="assets/img/family.svg" width="400" height="200" alt="" loading="lazy"><div class="in"><p class="for">家族や家のネットとまとめたい人</p><h3>大手・サブブランド</h3><p class="price"><span>1回線 月最大<b data-setmax>2,420</b>円引き</span></p><ul><li>最大額は、ドコモ MAXで光回線セット割と家族割（3人以上）を両方使う場合。条件と金額は会社ごとに違う</li><li>SoftBank 光やauひかりの家で30GBくらい使うなら、サブブランドが安くなりやすい</li></ul><div class="foot"><a class="btn" style="display:block;text-align:center" href="tools/shindan.html">割引まで入れて診断する</a><a class="more" href="articles/set-wari.html">セット割の仕組みを見る</a></div></div></article>
+</section>
+
+<h2>家のネット代も一緒に見直す</h2>
+<section class="picks" data-pos="top_hikari">
+<article class="pick"><img src="assets/img/nolock.svg" width="400" height="200" alt="" loading="lazy"><div class="in"><p class="for">縛られたくない人</p><h3>おてがる光</h3><p class="price"><span>戸建て <b data-hk>4,708</b>円</span><span>マンション <b data-hk>3,608</b>円</span></p><ul><li>契約期間の縛りも解約金もない</li><li>NTTのフレッツ光回線を使う光コラボ</li></ul><div class="foot"><p class="ctalead">おてがる光の公式サイトへ</p><p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+AL1FXU+4SHG+5YJRM" rel="nofollow sponsored">複雑な条件なし！契約期間しばりなし光回線【おてがる光】</a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIJFU+AL1FXU+4SHG+5YJRM" alt=""></p></div></div></article>
+<article class="pick"><img src="assets/img/setwari.svg" width="400" height="200" alt="" loading="lazy"><div class="in"><p class="for">ソフトバンク・ワイモバイルの人</p><h3>SoftBank 光＋</h3><p class="price"><span>戸建て <b data-hk>6,050</b>円</span><span>マンション <b data-hk>4,510</b>円</span></p><ul><li>スマホ1台ごとに、ソフトバンクは月1,100円、ワイモバイルは月1,650円のセット割（指定オプション550円/月〜が必要）</li><li>2年自動更新</li></ul><div class="foot"><p class="ctalead">正規代理店エヌズカンパニーの申し込みサイトへ</p><p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25ZT0Y+3NMM+614CY" rel="nofollow sponsored">【SoftBank光キャンペーン】新規・転用・事業者変更申込でキャッシュバック！</a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIK8I+25ZT0Y+3NMM+614CY" alt=""></p></div></div></article>
+<article class="pick"><img src="assets/img/ahamo.svg" width="400" height="200" alt="" loading="lazy"><div class="in"><p class="for">ahamoを使っている人</p><h3>ahamo光</h3><p class="price"><span>戸建て <b data-hk>4,950</b>円</span><span>マンション <b data-hk>3,630</b>円</span></p><ul><li>ahamoの契約がある人だけが申し込める</li><li>2年定期契約。期間外の解約は解約金がかかる</li></ul><div class="foot"><p class="ctalead">販売代理店Wizの申し込みサイトへ</p><p class="cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+BB8IK2+3SPO+CKHNGY" rel="nofollow sponsored">安定した光回線をコスパ良く【ahamo光】</a>
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIJFU+BB8IK2+3SPO+CKHNGY" alt=""></p></div></div></article>
+</section>
+<p class="sub">※1ギガの月額基本料（税込）。工事費や事務手数料は含みません。料金は2026年12月7日時点（ahamo光は12月17日時点）で各公式サイトを確認したものです。<a href="hikari.html">8つの光回線を表で比べる</a></p>
+
+<h2>もっと細かく調べる</h2>
 <div class="tiles">
-<a class="tile" href="tools/shindan.html"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><div class="tt"><b>一番安いプランを知りたい</b><span>30秒スマホ料金診断</span></div><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-<a class="tile" href="tools/tanmatsu.html"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><div class="tt"><b>スマホ本体も買い替えたい</b><span>端末代込みの2年総額</span></div><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-<a class="tile" href="tools/norikae.html"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><rect x="8" y="6" width="8" height="3.5" rx=".8"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg></div><div class="tt"><b>乗り換えて得するか知りたい</b><span>何ヶ月で元が取れるか計算</span></div><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-<a class="tile" href="hikari.html"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M9 14.5a4.2 4.2 0 0 1 6 0M10.8 17.3a1.6 1.6 0 0 1 2.4 0"/></svg></div><div class="tt"><b>家の光回線を見直したい</b><span>光回線の月額比較</span></div><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="tile" href="tools/shindan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><b>30秒スマホ料金診断</b><span>割引まで入れて一番安いプランを探す</span></a>
+<a class="tile" href="tools/norikae.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><rect x="8" y="6" width="8" height="3.5" rx=".8"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg><b>乗り換えの損得計算</b><span>何か月で元が取れるか</span></a>
+<a class="tile" href="tools/tanmatsu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><b>端末代込みの2年総額</b><span>スマホ本体も買い替える人へ</span></a>
+<a class="tile" href="articles/hayamihyo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg><b>スマホ代の早見表</b><span>ギガ数・家族・光回線別の1位</span></a>
 </div>
 
+<h2>はじめてでもわかる解説</h2>
+<div class="arts">
+<a href="articles/ahamo-linemo-rakuten.html"><img src="assets/img/versus.svg" width="400" height="200" alt="" loading="lazy"><span>ahamo・LINEMO・楽天モバイルの違いは？</span></a>
+<a href="articles/ymobile-uq.html"><img src="assets/img/two.svg" width="400" height="200" alt="" loading="lazy"><span>ワイモバイルとUQモバイルの違いは？</span></a>
+<a href="articles/set-wari.html"><img src="assets/img/wari.svg" width="400" height="200" alt="" loading="lazy"><span>光回線のセット割・家族割の仕組み</span></a>
+<a href="articles/mnp-onestop.html"><img src="assets/img/mnp.svg" width="400" height="200" alt="" loading="lazy"><span>予約番号なしで乗り換える手順（MNPワンストップ）</span></a>
+<a href="articles/esim.html"><img src="assets/img/esim.svg" width="400" height="200" alt="" loading="lazy"><span>eSIMとは？メリットと乗り換えの手順</span></a>
+<a href="articles/data-check.html"><img src="assets/img/giga.svg" width="400" height="200" alt="" loading="lazy"><span>携帯のギガ数を確認する方法｜8社のアプリ別</span></a>
+<a href="articles/kodomo-sumaho.html"><img src="assets/img/kids.svg" width="400" height="200" alt="" loading="lazy"><span>子ども・学生のスマホが安いプランは？</span></a>
+<a href="articles/senior.html"><img src="assets/img/senior.svg" width="400" height="200" alt="" loading="lazy"><span>60歳以上のスマホプランの選び方</span></a>
+<a href="articles/henkyaku.html"><img src="assets/img/return.svg" width="400" height="200" alt="" loading="lazy"><span>スマホの返却プログラムとは？仕組みと注意点</span></a>
+<a href="articles/news-2026-12.html"><img src="assets/img/news.svg" width="400" height="200" alt="" loading="lazy"><span>【2026年12月】スマホ料金の最新ニュースまとめ</span></a>
+</div>
+
+<div class="two"><div>
 <h2>最新の料金ニュース</h2>
-<div class="news"><ul id="news"><li><time>2027年1月12日まで</time>ワイモバイル、オンラインストアの事務手数料が0円（1月12日14時59分まで。機種変更は対象外で、ほかにも条件あり）</li><li><time>2027年1月1日</time>ワイモバイル、2026年6月1日までにシンプル3に加入した人の「シンプル3 特別割引」（月220円）が12月31日で終了。1月利用分から改定後の基本料（S 3,278円・M 4,378円・L 5,478円）に</li><li><time>2026年12月11日</time>au、ALL STARパック・DAZNパックなどサブスクがセットになった一部の料金プランの新規受付を12月23日で終了と発表（契約中の人はそのまま利用可）</li><li><time>2026年12月</time>SoftBank 光が「SoftBank 光＋」に名称変更。SoftBank 光・SoftBank Airの月額基本料金が330円値上げ（自動更新なしプラン等は12月利用分から）</li><li><time>2026年12月1日</time>SoftBank 光＋「2ねんメガ得割」開始。他社回線からの乗り換えや引っ越しで新しく申し込むと、月額基本料金を24カ月割引（終了日は未定）</li><li><time>2026年12月1日</time>ドコモ「ドコモ光／ahamo 光 10ギガ 1年まるっと割」開始。10ギガを初めて契約すると最大12か月目まで月額2,970円</li><li><time>2026年12月1日</time>au・UQ mobile「Netflixおトク割」開始。Netflix広告つきスタンダードが最大5カ月間追加料金なし（申込は2027年3月31日まで）</li><li><time>2026年12月1日</time>ドコモ「ドコモ mini2」提供開始。ahamoがリニューアル（40GB 3,135円〜）</li></ul></div>
-<p class="sub">料金やプランは毎週、各社の公式サイトで確認しています。<a href="about.html">調べ方と計算のルール</a></p>
-
-<h2>料金の一覧を見る</h2>
-<div class="list">
-<a href="articles/hayamihyo.html">スマホ代の早見表｜ギガ数・家族・光回線別の一番安いプラン</a>
-<a href="sim.html">格安SIM・オンライン専用プランの料金比較</a>
-<a href="hikari.html">光回線の月額料金比較</a>
-</div>
-<h2>はじめての人向けの解説記事</h2>
-<div class="list">
-<a href="articles/esim.html">eSIMとは？メリット・デメリットと乗り換え・機種変更の手順</a>
-<a href="articles/ahamo-linemo-rakuten.html">ahamo・LINEMO・楽天モバイルの違いは？料金と通話を比較</a>
-<a href="articles/kodomo-sumaho.html">子ども・学生のスマホが安いプランは？親子割・学割を比較</a>
-<a href="articles/mnp-onestop.html">MNPワンストップとは？予約番号なしで乗り換える手順と注意点</a>
-<a href="articles/ymobile-uq.html">ワイモバイルとUQモバイルの違いは？料金・割引・かけ放題を比較</a>
-<a href="articles/set-wari.html">光回線のセット割・家族割の仕組み｜スマホ代が月1,000円以上安くなる条件</a>
-<a href="articles/senior.html">60歳以上のスマホプランの選び方｜ドコモ・au・格安SIMの割引を比較</a>
-<a href="articles/data-check.html">携帯のギガ数を確認する方法｜8社のアプリ別の見方と目安</a>
-<a href="articles/henkyaku.html">スマホの返却プログラムとは？仕組みと注意点をわかりやすく解説</a>
-<a href="articles/news-2026-12.html">【2026年12月】スマホ料金の最新ニュースまとめ｜ahamoリニューアル・ドコモ mini2開始</a>
-</div>
+<div class="news"><ul id="news"><li><time>2027年1月12日まで</time>ワイモバイル、オンラインストアの事務手数料が0円（1月12日14時59分まで。機種変更は対象外で、ほかにも条件あり）</li><li><time>2027年1月1日</time>ワイモバイル、2026年6月1日までにシンプル3に加入した人の「シンプル3 特別割引」（月220円）が12月31日で終了。1月利用分から改定後の基本料（S 3,278円・M 4,378円・L 5,478円）に</li><li><time>2026年12月11日</time>au、ALL STARパック・DAZNパックなどサブスクがセットになった一部の料金プランの新規受付を12月23日で終了と発表（契約中の人はそのまま利用可）</li><li><time>2026年12月</time>SoftBank 光が「SoftBank 光＋」に名称変更。SoftBank 光・SoftBank Airの月額基本料金が330円値上げ（自動更新なしプラン等は12月利用分から）</li><li><time>2026年12月1日</time>SoftBank 光＋「2ねんメガ得割」開始。他社回線からの乗り換えや引っ越しで新しく申し込むと、月額基本料金を24カ月割引（終了日は未定）</li></ul></div>
+<p class="sub"><a href="articles/news-2026-12.html">今月のニュースをまとめて読む</a></p>
+</div><div>
+<h2>このサイトの約束</h2>
+<div class="trust"><ul><li><b>料金は公式サイトで確認。</b>確認した日を各ページに書いています。</li><li><b>順位は料金だけ。</b>広告がない会社も同じ計算で並べ、公式サイトへつなぎます。</li><li><b>広告には「PR」の印。</b>代理店の窓口につながるときは、そのことも書きます。</li><li><b>入力した内容は送信しません。</b>計算はすべてブラウザの中だけで行います。</li></ul><a href="about.html">料金の調べ方と計算のルール</a></div>
+</div></div>
 </main>
-<footer><a href="about.html">運営者情報・料金の調べ方</a><a href="privacy.html">プライバシーポリシー</a></footer>
-<script src="assets/plans.js"></script>
+<footer><div class="ft-in"><div><b>スマホ代ラボ</b><p>各社の公式サイトで確かめた料金だけを使い、割引まで入れた月額で比べるサイトです。広告（アフィリエイト）で運営しています。順位は広告の有無に関係なく、料金だけで決めています。</p></div><div><b>調べる・比べる</b><a href="tools/shindan.html">30秒スマホ料金診断</a><a href="articles/hayamihyo.html">スマホ代の早見表</a><a href="sim.html">格安SIMの比較</a><a href="hikari.html">光回線の比較</a><a href="tools/tanmatsu.html">端末代込みの2年総額</a><a href="tools/norikae.html">乗り換えの損得計算</a></div><div><b>このサイトについて</b><a href="about.html">運営者情報・料金の調べ方</a><a href="privacy.html">プライバシーポリシー</a></div></div></footer>
+<nav class="tabs" aria-label="下のメニュー"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>ホーム</a><a href="tools/shindan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>診断</a><a href="articles/hayamihyo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg>早見表</a><a href="sim.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V4.5a1 1 0 0 1 1-1z"/><rect x="8" y="11" width="7" height="6" rx="1"/></svg>格安SIM</a><a href="hikari.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></svg>光回線</a></nav>
+<script src="assets/plans.js?v=20261224"></script>
+<script src="assets/deal.js?v=20261224"></script>
 <script>
-const D=window.PLAN_DATA;
-document.getElementById("chk").textContent="料金データ："+D.checked+"時点";
-document.getElementById("news").innerHTML=D.news.map(n=>`<li><time>${n.date}</time>${n.text}</li>`).join("");
+(function(){
+const D=window.PLAN_DATA, q={gb:20,call:"none"};
+const GB={3:"3GB",10:"10GB",20:"20GB",30:"30GB",60:"60GB",100:"無制限"}, CALL={none:"電話はほぼしない人",short:"ときどき電話する人",long:"長電話が多い人"};
+function show(){
+ document.getElementById("deals").innerHTML=dealList(q,3,{noAff:["ymobile"]});
+ document.getElementById("rt").textContent=GB[q.gb]+"・"+CALL[q.call]+"の安い順";
+ document.getElementById("rn").textContent=dealNote(q);
+}
+document.querySelectorAll(".opts").forEach(o=>o.addEventListener("click",e=>{
+ const b=e.target.closest(".opt"); if(!b) return;
+ o.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ q[o.dataset.k]=o.dataset.k==="gb"?+b.dataset.v:b.dataset.v; show();
+ if(typeof gtag==="function") gtag("event","top_finder",{gb:q.gb,call:q.call});
+}));
+show();
+})();
 </script>
-<script src="assets/track.js"></script>
+<script src="assets/track.js?v=20261224"></script>
 </body>
 </html>

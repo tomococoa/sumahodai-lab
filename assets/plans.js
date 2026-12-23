@@ -5,6 +5,7 @@
  * call: short = 5〜10分かけ放題の追加料金（0 = プランに含む / null = 公式で確認できず対象外）
  *       long  = 24時間かけ放題の追加料金 / long60 = 60歳以上の人の24時間かけ放題の追加料金
  * aff : 提携広告のコード。A8.netの規約で文言（リンクの文字）は変えられないので、説明は affLead（リンクの外）に書く
+ * affBig: 広い場所（診断結果など）で使う長い文言の広告。なければ aff を使う
  * hikari: 光回線セット割 {type, amt}  family: {2:2回線時, 3:3回線以上時}
  * card: {normal: 年会費無料カード, gold: ゴールドカード}
  * noStack: 光セット割と家族割が重ならないブランド
@@ -67,6 +68,7 @@ window.PLAN_DATA = {
      tiers:[[3,1078],[20,2178],[9999,3278]], call:{short:0,long:0}, family:{2:110,3:110},
      points:["Rakuten Linkアプリで国内通話かけ放題","20GBを超えるとデータ無制限"], src:"network.mobile.rakuten.co.jp/fee/saikyo-plan/",
      affLead:"楽天モバイルの公式サイトで確認・申し込み",
+     affBig:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25EDF6+5W58+5YJRM" rel="nofollow sponsored">データ無制限・国内通話無料・楽天ポイントでお得に使える【楽天モバイル】</a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIK8I+25EDF6+5W58+5YJRM" alt="">',
      aff:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25EDF6+5W58+5YRHE" rel="nofollow sponsored">【楽天モバイル】</a><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIK8I+25EDF6+5W58+5YRHE" alt="">'},
     {id:"libmo", brand:"LIBMO", plan:"超なっとくプラン", net:"ドコモ回線", color:"#e60012",
      tiers:[[5,990],[10,1540],[20,1980],[40,2970],[60,3960]], call:{short:550,long:1430}, bind:true,
@@ -77,7 +79,7 @@ window.PLAN_DATA = {
   /* 光回線セット割の申し込み先（提携済みの広告があるものだけ） */
   hikariAff: {
     sb: {lead:"セット割に必要な光回線：正規代理店のキャンペーン",
-         html:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25ZT0Y+3NMM+61JSI" rel="nofollow sponsored">SoftBank光キャンペーンサイト</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIK8I+25ZT0Y+3NMM+61JSI" alt="">'}
+         html:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8I+25ZT0Y+3NMM+614CY" rel="nofollow sponsored">【SoftBank光キャンペーン】新規・転用・事業者変更申込でキャッシュバック！</a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIK8I+25ZT0Y+3NMM+614CY" alt="">'}
   },
   news: [
     {date:"2027年1月12日まで", text:"ワイモバイル、オンラインストアの事務手数料が0円（1月12日14時59分まで。機種変更は対象外で、ほかにも条件あり）"},
@@ -136,11 +138,11 @@ window.planUrl = function(p){
 window.planAction = function(r, noAff){
   const p = r.p, ad = p.aff && !(noAff || []).includes(p.id); let h = "";
   if(ad){
-    h += '<p class="ctalead">' + p.affLead + '</p><p class="cta">' + p.aff + '</p>' + (p.affNote ? '<p class="sub">' + p.affNote + '</p>' : '');
+    h += '<p class="ctalead">' + p.affLead + '</p><p class="cta">' + (p.affBig || p.aff) + '</p>' + (p.affNote ? '<p class="sub">' + p.affNote + '</p>' : '');
   } else {
     h += '<p class="off"><a href="' + planUrl(p) + '" target="_blank" rel="noopener">' + p.brand + 'の公式サイトで確認する</a></p>';
   }
   const ha = r.hik && window.PLAN_DATA.hikariAff[r.hik];
-  if(ha) h += '<p class="ctalead">' + ha.lead + '</p><p class="cta2">' + ha.html + '</p><p class="sub">光回線セット割を受けるには、対象の光回線の契約が必要です。特典の内容と条件はリンク先で確認してください。</p>';
+  if(ha) h += '<p class="ctalead">' + ha.lead + '</p><p class="adline">' + ha.html + '</p><p class="sub">光回線セット割を受けるには、対象の光回線の契約が必要です。特典の内容と条件はリンク先で確認してください。</p>';
   return '<div class="act">' + h + '</div>';
 };
