@@ -43,7 +43,7 @@ ART = {
  # 記事
  "esim": art(C, wave("#b9d9f3"), dots(BL), g(158, 28, phone(g(20, 40, sim(), .75) + g(42, 122, check(), .7))), g(286, 70, sim("#fff"), .9), g(66, 100, bars(BL), 1.1)),
  "versus": art(A, wave(G2), dots(G), g(74, 42, phone(tx(42, 88, 34, "A", G)), .9), g(162, 28, phone(tx(42, 88, 38, "B", OR))), g(254, 42, phone(tx(42, 88, 34, "C", BL)), .9)),
- "kids": art(B, wave("#ffe08a"), dots("#e0a800"), g(130, 130, person(G), 1.5), g(222, 146, person(OR), 1.05), g(262, 44, phone(g(42, 74, wifi(), .7)), .75), g(60, 52, bub("学割", 80))),
+ "kids": art(B, wave("#ffe08a"), dots("#e0a800"), g(130, 130, person(G), 1.5), g(222, 146, person(OR), 1.05), g(262, 44, phone(g(42, 74, wifi(), .7)), .75), g(16, 40, bub("学割", 80))),
  "mnp": art(D, wave("#ffd0b8"), dots(OR), g(66, 40, phone(tx(42, 88, 20, "090")), .9), g(262, 40, phone(tx(42, 88, 20, "090", G), "#e6f5ee"), .9), g(170, 104, arrow(OR), 1.15)),
  "two": art(E_, wave("#cfc9f5"), dots("#8b7fe0"), g(92, 32, phone(tx(42, 90, 40, "Y", "#d6336c"))), g(224, 32, phone(tx(42, 90, 34, "UQ", "#7048e8"))), tx(200, 118, 26, "VS")),
  "wari": art(A, wave(G2), dots(G), g(126, 92, house(), 1.3), g(126, 104, wifi(), .75), g(238, 32, phone(tx(42, 72, 18, "セット割", G) + tx(42, 104, 24, "−円", OR)))),

@@ -18,7 +18,7 @@ root.dealCard = function(r, i, opt){
   return '<article class="deal' + (i === 0 ? " top1" : "") + '"><div class="rk">' + (i + 1) + '</div>' +
     '<div class="who"><b>' + p.brand + '</b><small>' + p.plan + '｜' + r.gbLabel + '・' + p.net + '</small></div>' +
     '<div class="yen">月 <b>' + num(r.total) + '</b>円' + save + '</div>' +
-    '<div class="go">' + (ad ? '<p class="cta">' + p.aff + '</p>' : '<p class="off"><a href="' + (p.url || root.planUrl(p)) + '" target="_blank" rel="noopener">公式サイトを見る</a></p>') + '</div>' +
+    '<div class="go">' + (ad ? '<p class="ctalead">' + (p.id === "ymobile" ? "正規取扱店Yステーションの窓口へ" : p.brand + "の公式サイトへ") + '</p><p class="cta">' + p.aff + '</p>' : '<p class="off"><a href="' + (p.url || root.planUrl(p)) + '" target="_blank" rel="noopener">公式サイトを見る</a></p>') + '</div>' +
     '<ul class="chips">' + p.points.slice(0, 2).map(x => "<li>" + x + "</li>").join("") + '</ul></article>';
 };
 root.dealList = (q, n, opt) => root.dealRank(q).slice(0, n).map((r, i) => root.dealCard(r, i, opt)).join("");
