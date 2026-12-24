@@ -73,8 +73,9 @@ window.PLAN_DATA = {
     {id:"libmo", brand:"LIBMO", plan:"超なっとくプラン", net:"ドコモ回線", color:"#e60012",
      tiers:[[5,990],[10,1540],[20,1980],[40,2970],[60,3960]], call:{short:550,long:1430}, bind:true,
      points:["余ったデータは翌月に繰り越し","1年以内の解約は月額1ヶ月分の解除料"], src:"libmo.jp/plan/（2026年12月5日確認）",
-     affLead:"LIBMOの公式サイトで確認・申し込み",
-     aff:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+5YRHE" rel="nofollow sponsored">格安SIMなら【ＬＩＢＭＯ】</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+5YRHE" alt="">'}
+     /* 2026-12-21から広告主（TOKAIコミュニケーションズ）がA8の広告を一時停止中・再開未定のため、広告を外している */
+     affPausedLead:"LIBMOの公式サイトで確認・申し込み",
+     affPaused:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIJFU+B0IPO2+3UM0+5YRHE" rel="nofollow sponsored">格安SIMなら【ＬＩＢＭＯ】</a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIJFU+B0IPO2+3UM0+5YRHE" alt="">'}
   ],
   /* 光回線セット割の申し込み先（提携済みの広告があるものだけ） */
   hikariAff: {
