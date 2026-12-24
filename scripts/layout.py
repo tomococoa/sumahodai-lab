@@ -29,7 +29,7 @@ def build(page):
     a = lambda t, n: f'<a href="{r(t)}">{n}</a>'
     foot = ('<footer><div class="ft-in"><div><b>スマホ代ラボ</b><p>各社の公式サイトで確かめた料金だけを使い、割引まで入れた月額で比べるサイトです。広告（アフィリエイト）で運営しています。順位は広告の有無に関係なく、料金だけで決めています。</p></div>'
             '<div><b>調べる・比べる</b>' + a("tools/shindan.html", "30秒スマホ料金診断") + a("articles/hayamihyo.html", "スマホ代の早見表") + a("sim.html", "格安SIMの比較") + a("hikari.html", "光回線の比較") + a("tools/tanmatsu.html", "端末代込みの2年総額") + a("tools/norikae.html", "乗り換えの損得計算") + '</div>'
-            '<div><b>このサイトについて</b>' + a("about.html", "運営者情報・料金の調べ方") + a("privacy.html", "プライバシーポリシー") + '</div></div></footer>')
+            '<div><b>このサイトについて</b>' + a("about.html", "運営者情報・料金の調べ方") + a("contact.html", "お問い合わせ") + a("privacy.html", "プライバシーポリシー") + '</div></div></footer>')
     tabs = ('<nav class="tabs" aria-label="下のメニュー">' + "".join(
         f'<a href="{r(t)}"{cur(t)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[i]}</svg>{n}</a>' for t, n, i in TABS) + '</nav>')
     return head, foot + "\n" + tabs
