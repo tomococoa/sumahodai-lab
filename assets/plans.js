@@ -129,7 +129,7 @@ window.calcPlan = function(p, q){
 
 /* 各社の公式ページのURL（確認元 src から作る） */
 window.planUrl = function(p){
-  const s = p.src;
+  const s = p.src.replace(/（.*$/, "");  /* 「（2026年12月5日確認）」などの注記はURLに入れない */
   const noWww = /^(ahamo\.com|network\.mobile\.rakuten\.co\.jp)/;
   return "https://" + (noWww.test(s) ? "" : "www.") + s;
 };
